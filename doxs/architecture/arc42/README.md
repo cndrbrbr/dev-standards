@@ -122,3 +122,6 @@ Stand 19.12.2026: Die v1-Implementierung wurde auf main gemergt (3614cfa); der S
 
 ### Zwischenstand Polyglot v2
 Gate 1 für den Entwurf von PR #3 wurde erteilt. Inkrement 1 implementiert getrennte Bash/Node/CMake-Adapter, v2-Profilschema, strikte Ergebnismengenprüfung und Aggregation unter Beibehaltung von quality-gate-v1. Der oben beschriebene ursprüngliche Entwurfsstatus ist historisch. Weitere Stacks, Runner-Negativtests und Rollout bleiben ausstehend; siehe [Entwurf und Zwischenstand](../../proposals/polyglot-ci-v2.md).
+
+### Inkrement 2
+Erweitert v2 mit .NET SDK 8.0 für Ubuntu/Windows und Arduino-CLI 1.5.1 / AVR-Core 1.8.6 für die synthetische Uno-Fixture. Embedded-Compile und Host-CTest sind Pflicht; Hardware-Upload ist nicht Teil der CI. Die CMake-3-Toolchain wird explizit aus dem Ubuntu-Systempaket gewählt, da der Runner standardmäßig CMake 4.5.1 anbietet. Weitere Adapter und Runnernachweise bleiben offen.

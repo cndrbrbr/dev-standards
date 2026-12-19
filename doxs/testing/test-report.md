@@ -15,3 +15,9 @@
 - Schema v2 und Workflow-YAML syntaktisch validiert (jsonschema, PyYAML); strukturelle Dokumentprüfung und synthetischer Gate-Positivfall lokal erfolgreich. Kein Nachweis der GitHub-Actions-Semantik oder unabhängiger Jobresultate.
 - GitHub-Runner: Positiv-/Negativläufe, Maven, tatsächlicher Gate-Checkstatus und Pilot ausstehend; weitere Adapter (.NET, browser-only, Arduino, v1 im v2-Profil) fehlen. Kein Hardware-/Deploymenttest, keine Produktivdaten.
 - Status: Zwischenstand; nicht merge-bereit, endgültige Freigabe und Tests ausstehend.
+
+## Polyglot v2 – Inkrement 2, 19.12.2026
+- [Runner-Lauf 6](https://github.com/cndrbrbr/dev-standards/actions/runs/50480860515): Python, Maven, Node 22, Bash/ShellCheck/Bats und Dokumentation erfolgreich. C fehlgeschlagen: bereitgestellte CMake-Version 4.5.1 statt erlaubter 3.x. Polyglot- und v1-Gates fehlgeschlagen wie vorgesehen. Explizite Auswahl des Ubuntu-CMake-3-Systempakets implementiert, Korrektur noch nicht auf GitHub nachgewiesen.
+- Lokal: 24 unittest-Tests erfolgreich, keine Skips; inklusive neuer TRX-/Arduino-Host-Reportparser mit positiven, fehlenden, übersprungenen und fehlgeschlagenen Testberichten. Schema/YAML syntaktisch validiert. C++-Hostfixture mit g++ -Wall -Wextra -Werror gebaut und erfolgreich ausgeführt.
+- .NET SDK, Arduino CLI sowie CMake/CTest lokal nicht vorhanden: .NET-Restore/Build/Test auf Ubuntu und Windows, Arduino-Firmwarecompile/-Host-CTest und CMake-Korrektur in nächstem Runnerlauf ausstehend.
+- Fehlende vollständige Negativ-Fixtures und weitere Adapter (browser-only/TypeScript/v1-in-v2) verhindern finale Abnahme. Keine Hardwaretests, kein Flashen, kein Deployment.

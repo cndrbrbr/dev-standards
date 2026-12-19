@@ -33,6 +33,30 @@
       "runner": "ubuntu-latest",
       "directory": "tests/fixtures/c",
       "test_mode": "ctest"
+    },
+    {
+      "id": "dotnet_linux",
+      "stack": "dotnet",
+      "runtime": "8.0",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/dotnet",
+      "test_mode": "trx"
+    },
+    {
+      "id": "dotnet_windows",
+      "stack": "dotnet",
+      "runtime": "8.0",
+      "runner": "windows-latest",
+      "directory": "tests/fixtures/dotnet",
+      "test_mode": "trx"
+    },
+    {
+      "id": "arduino",
+      "stack": "arduino",
+      "runtime": "uno-avr-1.8.6",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/arduino",
+      "test_mode": "compile-host-ctest"
     }
   ]
 }

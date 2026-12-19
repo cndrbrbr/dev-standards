@@ -12,12 +12,12 @@ class PolyglotTest(unittest.TestCase):
         self.profile=json.loads((ROOT/"profiles/polyglot-example.json").read_text())
     def test_exact_results(self):
         ids=expected_ids(ROOT,self.profile)
-        self.assertEqual(ids,{"bash","node","c"})
-        require_results(ids,{i:"success" for i in ids},"success")
-        for bad in [{"bash":"success"},{"bash":"success","node":"success","c":"success","extra":"success"},
-                    {"bash":"success","node":"skipped","c":"success"},
-                    {"bash":"success","node":"cancelled","c":"success"},
-                    {"bash":"success","node":"failure","c":"success"}]:
+        self.assertEqual(ids,{"bash","node","c","dotnet_linux","dotnet_windows","arduino"})
+        good={i:"success" for i in ids}
+        require_results(ids,good,"success")
+        missing=dict(good)
+        del missing["arduino"]
+        for bad in [missing,dict(good,extra="success"),dict(good,node="skipped"),dict(good,node="cancelled"),dict(good,node="failure")]:
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 require_results(ids,bad,"success")
         with self.assertRaises(ValueError):
@@ -39,10 +39,13 @@ class ReportTest(unittest.TestCase):
     def verify(self, workflow, content, expected):
         import re, subprocess, textwrap
         src=(ROOT/".github/workflows"/workflow).read_text()
-        block=re.findall(r"python3 - [^\n]+ <<'PYCODE'\n(.*?)\n +PYCODE",src,re.S)[-1]
+        block=re.findall(r"python3? - [^\n]+ <<'PYCODE'\n(.*?)\n +PYCODE",src,re.S)[-1]
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"report"
-            p.write_text(content)
+            if workflow == "dotnet-ci.yml":
+                p.mkdir()
+                if content: (p/"test.trx").write_text(content)
+            else: p.write_text(content)
             result=subprocess.run([sys.executable,"-c",textwrap.dedent(block),str(p)],capture_output=True)
             self.assertEqual(result.returncode == 0,expected,result.stderr.decode())
     def test_bats_report(self):
@@ -55,3 +58,10 @@ class ReportTest(unittest.TestCase):
     def test_c_report(self):
         for report,passed in [("<testsuite><testcase/></testsuite>",True),("<testsuite/>",False),("<testsuite><testcase><skipped/></testcase></testsuite>",False),("<testsuite><testcase><failure/></testcase></testsuite>",False),("",False)]:
             with self.subTest(report=report): self.verify("c-ci.yml",report,passed)
+    def test_dotnet_report(self):
+        positive='<TestRun xmlns="urn:trx"><Results><UnitTestResult outcome="Passed"/></Results><ResultSummary><Counters total="1" executed="1" passed="1" failed="0"/></ResultSummary></TestRun>'
+        for report,passed in [(positive,True),(positive.replace('outcome="Passed"','outcome="NotExecuted"'),False),(positive.replace('executed="1"','executed="0"'),False),(positive.replace('failed="0"','failed="1"'),False),("",False)]:
+            with self.subTest(report=report): self.verify("dotnet-ci.yml",report,passed)
+    def test_arduino_report(self):
+        for report,passed in [("<testsuite><testcase/></testsuite>",True),("<testsuite/>",False),("<testsuite><testcase><skipped/></testcase></testsuite>",False),("<testsuite><testcase><failure/></testcase></testsuite>",False),("",False)]:
+            with self.subTest(report=report): self.verify("arduino-ci.yml",report,passed)

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.21)
+project(arduino_host LANGUAGES CXX)
+enable_testing()
+add_executable(host_test host_test.cpp)
+target_compile_options(host_test PRIVATE -Wall -Wextra -Werror)
+add_test(NAME increment COMMAND host_test)

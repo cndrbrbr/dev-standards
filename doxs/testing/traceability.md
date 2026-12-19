@@ -16,3 +16,5 @@ Ergebnis siehe [Testbericht](test-report.md).
 | P2/P3 | schema-v2, polyglot.py, quality-gate-v2, test_polyglot; Caller-Review und Runnernachweis offen |
 | P4 | statische Pins/Berechtigungen, synthetische Fixtures; keine Deployments |
 | P5/P6 | erste Fixtures, Reportparser-Tests; Runner-Negativtests, Rollout/Rollback offen |
+
+Inkrement 2: P1/P4 – dotnet-ci, arduino-ci und synthetische Fixtures; P2/P3 – erweiterte Profilkombinationen und exakte needs-IDs; P5 – test_polyglot Report-Negativfälle, Runner-Nachweis ausstehend.

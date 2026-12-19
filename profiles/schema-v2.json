@@ -108,14 +108,19 @@
             "enum": [
               "bash",
               "javascript-node",
-              "c-cmake"
+              "c-cmake",
+              "dotnet",
+              "arduino"
             ]
           },
           "runtime": {
             "type": "string"
           },
           "runner": {
-            "const": "ubuntu-latest"
+            "enum": [
+              "ubuntu-latest",
+              "windows-latest"
+            ]
           },
           "directory": {
             "type": "string",
@@ -143,6 +148,9 @@
                 },
                 "test_mode": {
                   "const": "bats"
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
                 }
               }
             }
@@ -165,6 +173,9 @@
                 },
                 "test_mode": {
                   "const": "node-test"
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
                 }
               }
             }
@@ -186,6 +197,58 @@
                 },
                 "test_mode": {
                   "const": "ctest"
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "dotnet"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "const": "8.0"
+                },
+                "runner": {
+                  "enum": [
+                    "ubuntu-latest",
+                    "windows-latest"
+                  ]
+                },
+                "test_mode": {
+                  "const": "trx"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "arduino"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "const": "uno-avr-1.8.6"
+                },
+                "runner": {
+                  "enum": [
+                    "ubuntu-latest"
+                  ]
+                },
+                "test_mode": {
+                  "const": "compile-host-ctest"
                 }
               }
             }

@@ -24,3 +24,6 @@ Check-Status ist keine menschliche Freigabe. Inhaltliche Dokumentqualität und A
 
 ## Polyglot v2 – Inkrement 1
 Mehrere deklarierte Komponenten mit eindeutiger ID und sicherem relativem Arbeitsverzeichnis. Bash erfordert .sh-Dateien und Bats-Tests; Node erfordert package-lock.json, lint/build-Skripte und Node-Test-Runner-Tests; CMake erfordert registrierte CTest-Fälle. Nulltests, Skips und fehlende Ergebnisse sind Fehler. V2 ist noch kein vollständiges Release; Python/Java weiter über v1, .NET, Browser und Arduino folgen. Siehe [Plan](../../proposals/polyglot-ci-v2.md).
+
+### Inkrement 2
+C#/.NET 8 mit synthetischen xUnit-Tests, TRX-Auswertung und Linux-/Windows-Testjobs; Arduino Uno: Sketch kompilieren und reine Logik auf dem Host mit CTest testen, kein Flashen. Das Uno-Board ist nur eine generische Fixture, keine Festlegung für deine Projekte. Bis Runnernachweise vorliegen kein produktiver Einsatz.

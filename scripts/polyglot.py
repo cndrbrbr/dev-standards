@@ -9,6 +9,8 @@ MODES = {
     "bash": ({"5"}, {"ubuntu-latest"}, "bats"),
     "javascript-node": ({"22", "24"}, {"ubuntu-latest"}, "node-test"),
     "c-cmake": ({"3"}, {"ubuntu-latest"}, "ctest"),
+    "dotnet": ({"8.0"}, {"ubuntu-latest", "windows-latest"}, "trx"),
+    "arduino": ({"uno-avr-1.8.6"}, {"ubuntu-latest"}, "compile-host-ctest"),
 }
 FIELDS = {"id", "stack", "runtime", "runner", "directory", "test_mode"}
 ID = re.compile(r"[a-z][a-z0-9_]{0,39}")

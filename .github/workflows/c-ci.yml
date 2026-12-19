@@ -44,16 +44,18 @@ jobs:
               if path.is_symlink(): sys.exit("Symlink directory")
           if not path.is_dir() or not path.resolve().is_relative_to(root): sys.exit("Missing/unsafe directory")
           PYCODE
+      - name: Install system CMake 3.x
+        run: sudo apt-get update && sudo apt-get install -y cmake
       - name: Configure, build and test
         working-directory: ${{ inputs.directory }}
         shell: bash
         run: |
           set -euo pipefail
-          cmake --version | tee "$RUNNER_TEMP/cmake-version.txt"
+          /usr/bin/cmake --version | tee "$RUNNER_TEMP/cmake-version.txt"
           grep -Eq '^cmake version 3\.(2[1-9]|[3-9][0-9])([.]|$)' "$RUNNER_TEMP/cmake-version.txt"
-          cmake -S . -B "$RUNNER_TEMP/c-build" -DCMAKE_BUILD_TYPE=Debug
-          cmake --build "$RUNNER_TEMP/c-build" --parallel 2
-          ctest --test-dir "$RUNNER_TEMP/c-build" --no-tests=error --output-on-failure --output-junit "$RUNNER_TEMP/adapter-report.xml"
+          /usr/bin/cmake -S . -B "$RUNNER_TEMP/c-build" -DCMAKE_BUILD_TYPE=Debug
+          /usr/bin/cmake --build "$RUNNER_TEMP/c-build" --parallel 2
+          /usr/bin/ctest --test-dir "$RUNNER_TEMP/c-build" --no-tests=error --output-on-failure --output-junit "$RUNNER_TEMP/adapter-report.xml"
           python3 - "$RUNNER_TEMP/adapter-report.xml" <<'PYCODE'
           import sys,xml.etree.ElementTree as ET
           root=ET.parse(sys.argv[1]).getroot()

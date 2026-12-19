@@ -35,9 +35,26 @@ jobs:
     with:
       component-id: c
       directory: tests/fixtures/c
+  dotnet_linux:
+    uses: ./.github/workflows/dotnet-ci.yml
+    with:
+      component-id: dotnet_linux
+      directory: tests/fixtures/dotnet
+      runner: ubuntu-latest
+  dotnet_windows:
+    uses: ./.github/workflows/dotnet-ci.yml
+    with:
+      component-id: dotnet_windows
+      directory: tests/fixtures/dotnet
+      runner: windows-latest
+  arduino:
+    uses: ./.github/workflows/arduino-ci.yml
+    with:
+      component-id: arduino
+      directory: tests/fixtures/arduino
   polyglot:
     if: always()
-    needs: [bash, node, c, documentation]
+    needs: [bash, node, c, dotnet_linux, dotnet_windows, arduino, documentation]
     uses: ./.github/workflows/quality-gate-v2.yml
     with:
       policy-sha: ${{ github.sha }}

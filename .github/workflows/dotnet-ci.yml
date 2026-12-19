@@ -1,0 +1,83 @@
+name: Reusable dotnet CI
+on:
+  workflow_call:
+    inputs:
+      component-id:
+        type: string
+        required: true
+      directory:
+        type: string
+        required: true
+      runtime:
+        type: string
+        default: '8.0'
+      runner:
+        type: string
+        default: 'ubuntu-latest'
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ${{ inputs.runner == 'windows-latest' && 'windows-latest' || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
+      - name: Validate inputs
+        env:
+          DIRECTORY: ${{ inputs.directory }}
+          RUNNER: ${{ inputs.runner }}
+          ID: ${{ inputs.component-id }}
+          RUNTIME: ${{ inputs.runtime }}
+        shell: bash
+        run: |
+          [[ "$ID" =~ ^[a-z][a-z0-9_]{0,39}$ && "$ID" != documentation ]]
+          case "$RUNNER" in ubuntu-latest|windows-latest) ;; *) exit 1 ;; esac
+          case "$RUNTIME" in 8.0) ;; *) exit 1 ;; esac
+          python - <<'PYCODE'
+          import os,pathlib,re,sys
+          raw=os.environ["DIRECTORY"]
+          if not re.fullmatch(r"[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*",raw):
+              sys.exit("Invalid path")
+          if raw!="." and any(p in (".","..") for p in raw.split("/")):
+              sys.exit("Invalid path")
+          root=pathlib.Path.cwd().resolve()
+          path=root
+          for part in raw.split("/"):
+              path=path/part
+              if path.is_symlink(): sys.exit("Symlink directory")
+          if not path.is_dir() or not path.resolve().is_relative_to(root): sys.exit("Missing/unsafe directory")
+          PYCODE
+      - uses: actions/setup-dotnet@9a946fdbd5fb07b82b2f5a4466058b876ab72bb2 # v5.3.0
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore, build and test
+        working-directory: ${{ inputs.directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet --version | grep -E '^8\.0\.'
+          dotnet restore
+          dotnet build --no-restore --configuration Release
+          dotnet test --no-build --no-restore --configuration Release --logger trx --results-directory "$RUNNER_TEMP/dotnet-results"
+          python - "$RUNNER_TEMP/dotnet-results" <<'PYCODE'
+          import sys,pathlib,xml.etree.ElementTree as ET
+          files=list(pathlib.Path(sys.argv[1]).glob("*.trx"))
+          if not files: sys.exit("No TRX reports")
+          for path in files:
+              root=ET.parse(path).getroot()
+              counters=root.find(".//{*}Counters")
+              cases=root.findall(".//{*}UnitTestResult")
+              if counters is None or not cases: sys.exit("Missing test results")
+              counts={key:int(counters.attrib[key]) for key in ("total","executed","passed","failed")}
+              if counts["total"]!=len(cases) or counts["total"]!=counts["executed"] or counts["total"]!=counts["passed"] or counts["failed"] or any(t.get("outcome")!="Passed" for t in cases):
+                  sys.exit("Empty, failed or skipped .NET tests")
+          PYCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: dotnet-${{ inputs.component-id }}-report
+          path: ${{ runner.temp }}/dotnet-results/*.trx
+          if-no-files-found: warn
+          retention-days: 7
