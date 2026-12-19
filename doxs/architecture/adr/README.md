@@ -1,6 +1,6 @@
-# Architekturentscheidungen – Proposed
+# Architekturentscheidungen – Implementierungsvorschlag freigegeben
 
-Alle Entscheidungen sind Vorschläge zur Freigabe, nicht akzeptiert. Datum: 2026-12-19.
+ADR-001 bis ADR-003: Implementierungsentwurf freigegeben für Schritte 1–5; endgültige Annahme durch menschliche Abschlussreview ausstehend. ADR-004 bleibt Proposed (Folgephase). Datum: 2026-12-19.
 
 ## ADR-001 – Zentralisierte Workflows mit unveränderlichen Referenzen
 **Kontext:** Unterschiedliche Projekte duplizieren CI-Konfigurationen. Öffentliche und private Projekte sollen gemeinsame generische Standards nutzen.

@@ -1,0 +1,29 @@
+name: Standards CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: standards-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    uses: ./.github/workflows/python-ci.yml
+  maven:
+    uses: ./.github/workflows/java-maven-ci.yml
+    with:
+      project-directory: tests/fixtures/maven
+  documentation:
+    uses: ./.github/workflows/documentation.yml
+    with:
+      policy-sha: ${{ github.sha }}
+  gate:
+    if: always()
+    needs: [python, maven, documentation]
+    uses: ./.github/workflows/quality-gate.yml
+    with:
+      build-result: ${{ needs.python.result == 'success' && needs.maven.result == 'success' && 'success' || 'failure' }}
+      documentation-result: ${{ needs.documentation.result }}

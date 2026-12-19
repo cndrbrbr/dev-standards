@@ -1,0 +1,43 @@
+# Administratorhandbuch – v0.1 Implementierungskandidat
+
+## Systemübersicht und Voraussetzungen
+GitHub.com Repository, GitHub-hosted Ubuntu Runner, GitHub Actions aktiviert, Python 3.11–3.13 (lokal empfohlen 3.12), Maven und Temurin JDK 17/21/25 für Java. Keine produktiven Datenbanken, eigene Ports oder Dienste. Testartefakte in den jeweiligen Caller-Repositories, 7 Tage Aufbewahrung. Tarif/Minuten und Actions-Richtlinien vor Pilot prüfen.
+
+## Installation und Konfiguration
+Nach menschlichem Merge und Veröffentlichung der geprüften Version im Zielprojekt ein Profil nach `profiles/schema.json` und einen lokalen Caller auf Feature-Branch anlegen. Bestehende Pfade und ADRs respektieren, nicht überschreiben. Pinne jeden reusable Workflow auf denselben vollständigen SHA; verwende diesen SHA auch als policy-sha. Keine Secrets oder internen Projekte in der öffentlichen Standardbibliothek. Inputs sind erlaubte Runtime, Maven-Profil, Projektverzeichnis, Python Install-Option und Profilpfad. Python v1 erwartet unittest-discover in tests; Maven v1 erwartet Surefire-Berichte. Andere Testframeworks erst nach projektspezifischem Entwurf.
+
+Beispiel (PLATZHALTER_SHA überall durch denselben geprüften 40-stelligen Commit ersetzen; vor Pilot nicht aktivieren):
+```yaml
+name: Project CI
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: cndrbrbr/dev-standards/.github/workflows/python-ci.yml@PLATZHALTER_SHA
+    with:
+      python-version: '3.12'
+  docs:
+    uses: cndrbrbr/dev-standards/.github/workflows/documentation.yml@PLATZHALTER_SHA
+    with:
+      policy-sha: PLATZHALTER_SHA
+      profile: profiles/self.json
+  gate:
+    if: always()
+    needs: [build, docs]
+    uses: cndrbrbr/dev-standards/.github/workflows/quality-gate.yml@PLATZHALTER_SHA
+    with:
+      build-result: ${{ needs.build.result }}
+      documentation-result: ${{ needs.docs.result }}
+```
+Für Maven den Build-Workflow und seine Inputs ersetzen. Ein lokaler Caller muss die fest verdrahteten build/docs Ergebnisse mit always() weiterreichen. Die Profilruntime ist dokumentarisch; der Caller muss konsistent konfiguriert und reviewed werden. Gleiche Policy-SHA und Workflow-Pins sind manuell zu prüfen. Dokumentationschecker nutzt keine externen Bibliotheken. Markdown-Prüfung umfasst einfache relative Inline-Links, nicht Anker, Referenzlinks, URLs oder vollständige Markdown-Semantik.
+
+## Betrieb und Berechtigungen
+Standardjobs: contents: read, kein persistiertes Checkout-Token, keine Secrets, keine selbst gehosteten Runner, keine produktiven Endpunkte. Änderungen an Caller, Regeln und Policy-Pins nur nach menschlicher Review. Keine PR-Ausführung mit pull_request_target oder privilegierten Tokens. Vertraulichkeit der Caller-Logs und Artefakte vor Test mit privaten Projekten prüfen; keine echten Geheimnisse in Fixtures.
+Nach erfolgreichem und absichtlich fehlerhaftem Testlauf kann Admin den tatsächlich angezeigten Gate-Check in Branch Protection/Rulesets als verpflichtend setzen (abhängig von Tarif/Sichtbarkeit). Require PR/Review, keine Force-Pushes, Bypass minimieren. Der Workflow selbst kann lokale Änderungen nicht sperren, und ein manipulierbarer Caller kann Resultate falsch übergeben. Deshalb nie als unabhängige Freigabe ausgeben. Gate 1 und Gate 2 sind weiterhin manuell. Keine Einstellung wird in v1 automatisch geändert.
+
+## Monitoring und Fehlerbehebung
+Actions-Tab: Job-Logs und Artefakte python-test-report, maven-test-report, documentation-report prüfen. Fehlender Test, Skip oder Build-/Dokufehlermeldung blockiert das Gate. Profilfehler korrigieren, bei Änderung des genehmigten Umfangs erneut Freigabe einholen. Unvollständige Run-Daten nicht als Erfolg interpretieren. Maven/Runner-Fehler separat vom Codefehler bewerten. Keine generelle Aussage zur Sicherheit oder Architekturkonformität aus einem grünen Strukturcheck ableiten.
+
+## Backup, Updates, Rollback und Deinstallation
+Code, Profile, Regeln und Dokumentation sind versioniert; GitHub-Konfiguration separat dokumentieren. Neue Version zunächst an Fixtures testen, pin-update PR mit menschlicher Review. Rollback per PR auf früheren bekannten SHA; bei fehlerhafter Policy keine Schutzregeln abschalten. Zum Entfernen Caller und erforderlichen Check koordiniert durch Admin ändern; keine automatische Deinstallation.

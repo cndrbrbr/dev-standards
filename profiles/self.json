@@ -1,0 +1,5 @@
+{
+  "version":1,"stack":"python","runtime":"3.12","build_profile":"",
+  "paths":{"agents":"AGENTS.md","architecture":"doxs/architecture/arc42/README.md","adr":"doxs/architecture/adr/README.md","admin":"doxs/manuals/administration/README.md","user":"doxs/manuals/user/README.md","test_report":"doxs/testing/test-report.md"},
+  "required_checks":["build","documentation"],"exceptions":[]
+}

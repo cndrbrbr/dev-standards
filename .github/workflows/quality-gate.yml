@@ -1,0 +1,26 @@
+name: Quality Gate
+on:
+  workflow_call:
+    inputs:
+      build-result:
+        required: true
+        type: string
+      documentation-result:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  quality:
+    name: quality-gate-v1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    if: always()
+    steps:
+      - name: Require all mandatory checks
+        env:
+          BUILD: ${{ inputs.build-result }}
+          DOCS: ${{ inputs.documentation-result }}
+        run: |
+          printf 'Build: %s\nDocumentation: %s\n' "$BUILD" "$DOCS"
+          [[ "$BUILD" == success && "$DOCS" == success ]]

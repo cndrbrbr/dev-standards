@@ -1,5 +1,5 @@
 # arc42 – dev-standards
-**Status: ENTWURF / Proposed · 19.12.2026 · Version 0.1**
+**Status: Implementierungskandidat · 19.12.2026 · Version 0.1**
 
 ## 1. Einführung und Ziele
 Ist-Stand: Das neue Repository enthält auf main lediglich eine README (Initialcommit 0d6bcb1). Es existieren dort keine belegten CI-Regeln, ADRs, Handbücher oder Tests. Die nachfolgenden Aussagen beschreiben die Zielarchitektur, nicht implementierte Fähigkeiten.
@@ -19,9 +19,9 @@ Stakeholder: Repository-Eigentümerin (Architektur, Freigaben, Merge), Entwickle
 
 ## 2. Randbedingungen
 - GitHub-gehostete Workflows und unterschiedliche öffentliche/private Repositories; keine Annahme eines bezahlten Tarifs.
-- Policy nach Architecture First / Documentation Before Implementation / Human in Control; bestehende lokale Regeln haben Vorrang. Neue Entscheidungen bleiben Proposed.
+- Policy nach Architecture First / Documentation Before Implementation / Human in Control; bestehende lokale Regeln haben Vorrang. Entscheidungen für den Implementierungsumfang wurden im Chat freigegeben; endgültige Review ausstehend.
 - Default-Zielstruktur ist doxs/; vorhandene Dokumentationspfade werden über Profile abgebildet, nicht zwangsweise verschoben.
-- Zentrale generische Workflows sollen öffentlich sein; derzeit ist dev-standards noch privat. Sichtbarkeitsänderung ist eigenständige administrative Aufgabe.
+- Zentrale generische Workflows sollen öffentlich sein; dev-standards ist öffentlich. Sichtbarkeitsänderung ist eigenständige administrative Aufgabe.
 - Keine produktiven Zugangsdaten, Kundendaten, internen Inventare oder Deployments in v1.
 - Architekturprüfung und fachliche Aktualität bleiben menschliche Aufgaben; bloße Dateiexistenz ist kein Qualitätsnachweis.
 
@@ -84,7 +84,7 @@ GitHub.com beherbergt zentrale Workflows und Projekt-Repositories. GitHub-hosted
 - **Fehlerbehandlung:** Pflichtchecks fail-closed; vor Aktivierung erforderlicher Checks erfolgreicher und absichtlich fehlerhafter Testlauf; keine stille Ausnahme.
 
 ## 9. Architekturentscheidungen
-Siehe [ADRs](../adr/README.md). Sämtliche Entscheidungen sind Proposed. Es gibt keine belegten bestehenden akzeptierten ADRs im neuen Repository. Projekte müssen eigene ADRs berücksichtigen.
+Siehe [ADRs](../adr/README.md). Die Entscheidungen wurden als Entwurf für Schritte 1–5 freigegeben; separate Folgephasen bleiben Proposed. Es gibt keine belegten bestehenden akzeptierten ADRs im neuen Repository. Projekte müssen eigene ADRs berücksichtigen.
 
 ## 10. Qualitätsanforderungen
 | Qualität | Prüfbares Szenario |
@@ -113,3 +113,6 @@ CI: Continuous Integration. CD: Continuous Delivery/Deployment. ADR: Architectur
 - [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 - [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
 - [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token)
+
+## Implementierungsstand auf PR-Branch
+Vorlagen, Profilschema, Checker, Python-/Maven-CI, Dokumentationsworkflow, aggregierter Gate und eigene CI wurden implementiert. Die Pilotprofile, tatsächliche Merge-Sperre, Gate-1-Automatisierung und privater Audit sind nicht eingerichtet. Der Checker prüft formale Struktur und einfache relative Links; Caller-Konfiguration und Policy-Pins bleiben Review-Aufgabe. Die [Testnachweise](../../testing/test-report.md) dokumentieren lokale und ausstehende Prüfungen.

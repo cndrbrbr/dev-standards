@@ -1,5 +1,5 @@
 # Implementierungs- und Testentwurf – Phase 1
-STATUS: AWAITING DEVELOPER APPROVAL
+STATUS: IMPLEMENTATION AUTHORIZED – REVIEW PENDING
 
 ## A. Zielsetzung
 R1–R7 aus [arc42](../architecture/arc42/README.md). v1 umfasst generische Standards und CI-Prüfung, nicht produktives Deployment, automatische Releases, App-Tokens, Repository-Audit oder Schreibrechtevermittlung.
@@ -48,7 +48,7 @@ Keine dieser ausführbaren Dateien wird vor Freigabe erstellt. Kein Rollout auf 
 | T11 | R5 | Privater Pilot und öffentlicher Workflow | Keine privaten Inhalte in zentralem Repo/öffentlichen Logs |
 | T12 | R4/R7 | Zentraler Workflow mit bewusst fehlendem/umbenanntem Job | Kein falscher Erfolg; kontrollierter Versionswechsel |
 
-T08–T09 beinhalten zunächst manuelle Validierung der Einstellungen; spätere technische Gate-1-Durchsetzung nicht als implementiert behaupten. Sicherheits-, Unit-, Integrations-, Architektur- und Regressionstests am Fixture; keine Produktionsdaten. E2E: PR mit Erfolg/Fehler/Freigabe; Performance: kurze PR-Prüfung messen. Abnahmebericht: Befehle, Anzahlen bestanden/fehlgeschlagen/nicht ausgeführt, Abdeckung soweit messbar, relevante Risiken. Aktuell sind alle geplanten Implementierungstests NICHT AUSGEFÜHRT.
+T08–T09 beinhalten zunächst manuelle Validierung der Einstellungen; spätere technische Gate-1-Durchsetzung nicht als implementiert behaupten. Sicherheits-, Unit-, Integrations-, Architektur- und Regressionstests am Fixture; keine Produktionsdaten. E2E: PR mit Erfolg/Fehler/Freigabe; Performance: kurze PR-Prüfung messen. Abnahmebericht: Befehle, Anzahlen bestanden/fehlgeschlagen/nicht ausgeführt, Abdeckung soweit messbar, relevante Risiken. Aktuelle Ergebnisse: siehe [Testbericht](../testing/test-report.md).
 
 ## G. Risiken, Dokumentationsbedarf und Folgephasen
 Adminhandbuch: Installation, Profile, GitHub-Einstellungen, Tokens/Permissions, Kosten, Betrieb, Troubleshooting, Updates/Rollback, Security. Benutzerhandbuch: Agent/Entwickler/Rollen, Entwurf, Freigabe, Actions-Auswertung, Ausnahmen, Review. Beide Handbücher erst nach tatsächlicher Implementierung als Ist-Stand dokumentieren; Entwürfe klar kennzeichnen.
@@ -57,12 +57,15 @@ Rollout-Stopp bei fehlgeschlagenen Pflichtchecks, inkompatiblen ADRs oder unklar
 
 ## H. Freigabestatus
 ```text
-STATUS: AWAITING DEVELOPER APPROVAL
+STATUS: IMPLEMENTATION AUTHORIZED – REVIEW PENDING
 Architecture analysis: Completed for new repository baseline
 arc42 documentation: Prepared
 ADR compliance: No accepted ADRs found in new repository; proposed ADRs pending
 Implementation proposal: Completed
 Test concept: Prepared
-Implementation authorized: NO
+Implementation authorized: YES (steps E1–E5 only)
 ```
 Gate 1: Berechtigte Entwicklerin kommentiert nach Prüfung im Draft-PR beispielsweise **APPROVED FOR IMPLEMENTATION – proposal SHA: <konkreter Entwurfs-Commit> – scope: v1 gemäß Abschnitt E, Schritte 1–5**. Weitere Schritte erfordern eigene Freigabe. Wesentliche Abweichung → aktualisierter Entwurf und erneute Freigabe. Gate 2: menschliche abschließende Review und Merge nach bestandenen Pflichtprüfungen; kein Agent-Merge.
+
+## Gate-1-Nachweis
+Die Repository-Eigentümerin erteilte am 19.12.2026 im Chat ausdrücklich die Implementierungsfreigabe für den unveränderten Entwurf in PR #1 (SHA 13d126dc001c2733a666ee2b1f73fc55460b00d3). GitHub bestätigt Owner-Admin-Rechte; im PR lag zum Beginn kein Freigabekommentar vor. Umfang E1–E5, keine Pilotmigration oder Mergefreigabe. Gate 2 bleibt ausstehend.
