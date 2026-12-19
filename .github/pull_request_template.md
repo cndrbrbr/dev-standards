@@ -10,4 +10,8 @@
 - [ ] Testbericht (ausgeführt, erfolgreich, fehlgeschlagen, nicht ausgeführt)
 - [ ] Abweichungen / Ausnahmen dokumentiert
 ## Gate 2
-- [ ] Menschliche Abschlussreview angefordert; kein Agent-Merge
+- [ ] Unabhängige menschliche GitHub-APPROVED-Review auf aktuellem Head; Reviewer berechtigt, nicht Autor/letzter Pusher (Review-URL und SHA)
+- [ ] Pflichtchecks aus aktiven Regeln erfolgreich; Diskussionen gelöst, PR aktuell, mergebar und kein Draft
+- [ ] Kein Bypass, keine Selbstfreigabe; bei Änderung/unklarem Nachweis stoppen
+- [ ] Nach Annahme der Merge-Policy: Mensch oder KI mit bestehender Identität und expected_head_sha; Merge-SHA/Akteur dokumentiert
+- [ ] Bei erstmaliger Annahme dieser Policy: menschlicher Merge nach bisherigem Standard

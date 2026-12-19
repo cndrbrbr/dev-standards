@@ -30,10 +30,10 @@ ADR-001 bis ADR-003: Implementierungsentwurf freigegeben für Schritte 1–5; en
 **Begründung:** Begrenzung der Berechtigungen und eindeutige Vertrauensgrenze.
 **Konsequenzen:** App, Berechtigung und Reporting-Lösung erst nach gesonderter Freigabe einrichten.
 
-## ADR-006 – Polyglot CI und Multi-Stack-Profile
-**Status:** Implementierungskandidat, Gate 1 genehmigt; Gate 2 erst nach vollständigen CI-Nachweisen und menschlicher Review.
-**Kontext:** Mehrsprachige Repositories benötigen verschiedene Toolchains und prüfbare Ergebnisse.
-**Entscheidung:** V2-Komponentenliste mit festen IDs, erlaubten Toolchains/Runnern, relativen Pfaden und verpflichtenden Resultaten; separate Adapter und exakter Ergebnismengenabgleich, V1-Defaults und stabiler Gate-Check bleiben erhalten. Positive und negative generische Fixtures in eigener CI. Kein produktives Deployment und keine Flash-Operationen.
-**Alternativen:** Universal-Shell-Input oder kopierte projektspezifische Workflows (zu offen beziehungsweise Drift).
-**Begründung:** Reuse, begrenzte Konfiguration, überprüfbare Resultate und Rückrollbarkeit.
-**Konsequenzen:** Projektcaller und Policy-Pins separat reviewen; generische Fixtures sind kein fachlicher Produktnachweis. [Entwurf und Abnahme](../../proposals/polyglot-ci-v2.md).
+## ADR-007 – Menschliche Entscheidung, KI als Merge-Ausführung
+**Status:** Implementierungskandidat; Gate 1 genehmigt, menschliche Gate-2-Annahme ausstehend. Die Anwendung beginnt erst nach menschlichem Merge dieser Policy. Ergänzt ADR-002 nur hinsichtlich Ausführung, nicht hinsichtlich unabhängiger Freigaben.
+**Kontext:** Mehrere Entwickler ermöglichen unabhängige Reviews ohne separate KI-App.
+**Entscheidung:** Menschliches APPROVED auf finaler Head-SHA, unabhängiger berechtigter Reviewer, Pflichtchecks grün, Diskussionen gelöst, aktive Schutzregeln ohne Bypass. Die KI darf anschließend mit bestehender berechtigter Identität ausschließlich den freigegebenen SHA mergen. Kein Konto-/Tokenwechsel, kein selbst erteiltes Review. Kein autonomes, ereignisgetriebenes Auto-Merge.
+**Alternativen:** Manueller Merge; native Auto-Merge-Funktion; separate App-Identität.
+**Begründung:** Entscheidung bleibt menschlich; technische Ausführung kann im bestehenden Teamprozess erfolgen.
+**Konsequenzen:** Konto-Audit trennt KI und Mensch nicht durchgängig. Aktuelle Review- und Regeldaten extern verifizieren, bei Unklarheit stoppen. Keine neue App, keine Änderung an Schutzregeln. Erstmalige Annahme des Standards durch menschlichen Merge; kein Pilot-Live-Merge vor Annahme. [Entwurf und Abnahmeplan](../../proposals/human-approved-ai-merge.md).

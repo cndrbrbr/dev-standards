@@ -10,7 +10,7 @@ Entwickler, Repository-Verantwortliche und KI-Agenten verwenden gemeinsame CI-St
 4. Implementieren und testen auf dem PR-Branch. Bei wesentlicher Abweichung neue Freigabe.
 5. Actions-Checks öffnen, Ergebnisse und Artefakte prüfen. Fehlgeschlagene und nicht ausgeführte Tests offen berichten.
 6. Aktuelle Dokumentation, Tests, Risiken und Abweichungen im PR nachweisen.
-7. Menschliche finale Review und Merge (Gate 2).
+7. Unabhängige menschliche finale GitHub-APPROVED-Review auf aktuellem Head (Gate 2). Erst nach Annahme von ADR-007 darf die KI den freigegebenen Head über bestehende Identität mergen.
 
 ## Funktionen / Beispiele
 - Python: unittest entdecken und ausführen; keine Tests oder übersprungene Tests gelten als Fehler.
