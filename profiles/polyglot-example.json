@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "paths": {
+    "agents": "AGENTS.md",
+    "architecture": "doxs/architecture/arc42/README.md",
+    "adr": "doxs/architecture/adr/README.md",
+    "admin": "doxs/manuals/administration/README.md",
+    "user": "doxs/manuals/user/README.md",
+    "test_report": "doxs/testing/test-report.md"
+  },
+  "exceptions": [],
+  "components": [
+    {
+      "id": "bash",
+      "stack": "bash",
+      "runtime": "5",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/bash",
+      "test_mode": "bats"
+    },
+    {
+      "id": "node",
+      "stack": "javascript-node",
+      "runtime": "22",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/node",
+      "test_mode": "node-test"
+    },
+    {
+      "id": "c",
+      "stack": "c-cmake",
+      "runtime": "3",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/c",
+      "test_mode": "ctest"
+    }
+  ]
+}

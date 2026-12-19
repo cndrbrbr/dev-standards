@@ -9,3 +9,10 @@
 | R6 | T04, T05 | Profilschema / Checker |
 | R7 | T07, T12 | SHA-Pins und Gate |
 Ergebnis siehe [Testbericht](test-report.md).
+
+| Polyglot-Ziel | Nachweis Inkrement 1 |
+|---|---|
+| P1 | v1 Regression; Bash/Node/CMake-Adapter, andere Stacks offen |
+| P2/P3 | schema-v2, polyglot.py, quality-gate-v2, test_polyglot; Caller-Review und Runnernachweis offen |
+| P4 | statische Pins/Berechtigungen, synthetische Fixtures; keine Deployments |
+| P5/P6 | erste Fixtures, Reportparser-Tests; Runner-Negativtests, Rollout/Rollback offen |

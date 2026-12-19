@@ -119,3 +119,6 @@ Vorlagen, Profilschema, Checker, Python-/Maven-CI, Dokumentationsworkflow, aggre
 
 ## Vorgeschlagene Erweiterung: Polyglot CI v2
 Stand 19.12.2026: Die v1-Implementierung wurde auf main gemergt (3614cfa); der Standardbranch besitzt ein aktives Ruleset. [Polyglot CI v2](../../proposals/polyglot-ci-v2.md) ist ein nicht freigegebener Entwurf für sprachspezifische Adapter und mehrere Komponenten pro Repository. Ergänzt arc42 Kapitel 2, 4–8, 10–11 ohne vorhandene ADRs zu ersetzen. Bestehende v1-Pins und Gate-Checknamen bleiben kompatibel; geplante neue Workflows sind nicht verfügbar. Freigabe und Implementierung folgen erst nach Prüfung des Entwurfs.
+
+### Zwischenstand Polyglot v2
+Gate 1 für den Entwurf von PR #3 wurde erteilt. Inkrement 1 implementiert getrennte Bash/Node/CMake-Adapter, v2-Profilschema, strikte Ergebnismengenprüfung und Aggregation unter Beibehaltung von quality-gate-v1. Der oben beschriebene ursprüngliche Entwurfsstatus ist historisch. Weitere Stacks, Runner-Negativtests und Rollout bleiben ausstehend; siehe [Entwurf und Zwischenstand](../../proposals/polyglot-ci-v2.md).

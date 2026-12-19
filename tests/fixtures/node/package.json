@@ -1,0 +1,1 @@
+{"name":"standards-fixture","version":"1.0.0","private":true,"type":"module","scripts":{"lint":"node --check example.js && node --check example.test.js","build":"node --check example.js","test":"node --test"}}

@@ -6,3 +6,12 @@
 - YAML: fünf Workflows mit PyYAML BaseLoader syntaktisch geladen; Profil und Schema mit jsonschema validiert; Selbstprüfung: sechs Dokumentprüfungen erfolgreich. Keine vollständige GitHub-Actions-Semantikprüfung.
 - Coverage nicht gemessen; kein produktiver Deployment-/Lasttest.
 - Status: Implementierungskandidat, kein Nachweis vollständig bestandener verpflichtender CI. Review/Merge erst nach erfolgreicher CI und menschlicher Prüfung.
+
+## Polyglot v2 – Inkrement 1, 19.12.2026
+- Lokal: 22 unittest-Tests erfolgreich, einschließlich 7 neuer Tests für Profil, Resultate und eingebettete Reportparser (positive, leere, fehlgeschlagene, übersprungene Reports); keine Skips. V1-Regression enthalten.
+- Node v24.24.0: npm ci --ignore-scripts, lint, build und node --test (1 Test erfolgreich, 0 Fehler/Skips); Node 22 noch nicht ausgeführt.
+- C: GCC mit -Wall -Wextra -Werror und Fixture-Binary erfolgreich; CMake/CTest nicht verfügbar und nicht ausgeführt.
+- Bash: bash -n erfolgreich; ShellCheck/Bats lokal nicht installiert, noch nicht ausgeführt.
+- Schema v2 und Workflow-YAML syntaktisch validiert (jsonschema, PyYAML); strukturelle Dokumentprüfung und synthetischer Gate-Positivfall lokal erfolgreich. Kein Nachweis der GitHub-Actions-Semantik oder unabhängiger Jobresultate.
+- GitHub-Runner: Positiv-/Negativläufe, Maven, tatsächlicher Gate-Checkstatus und Pilot ausstehend; weitere Adapter (.NET, browser-only, Arduino, v1 im v2-Profil) fehlen. Kein Hardware-/Deploymenttest, keine Produktivdaten.
+- Status: Zwischenstand; nicht merge-bereit, endgültige Freigabe und Tests ausstehend.

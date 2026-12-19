@@ -64,3 +64,8 @@ Offizielle Referenzen: [GitHub reusable workflows](https://docs.github.com/en/ac
 
 ## H. Human Approval Gate 1
 STATUS: AWAITING DEVELOPER APPROVAL. Implementation authorized: NO. Nur Architektur, ADR-Vorschlag, Implementierungs- und Testentwurf. Freigabe für konkrete SHA und Umfang erforderlich. Keine Änderungen an ausführbaren Dateien, CI, Projekt-Repositories oder Berechtigungen.
+
+## I. Gate 1 und Zwischenstand 19.12.2026
+Die ursprüngliche Entwurfs-SHA 8fdff17507f1672bbbd95162810d66179cf92b57 wurde durch die Eigentümerin für die Implementierung freigegeben: [Review](https://github.com/cndrbrbr/dev-standards/pull/3#pullrequestreview-6423149940), [Ergänzung](https://github.com/cndrbrbr/dev-standards/pull/3#pullrequestreview-6423151310). Kein finales Review und keine Merge-Freigabe.
+
+Inkrement 1: v2-Profil/Resultat-Gate, Bash 5 (ShellCheck/Bats aus Ubuntu-Paketen), Node 22/24 (npm-Lockfile, lint/build, Node-Test-Runner), CMake 3.21–3.x/CTest, jeweils Ubuntu. Die angenommenen Laufzeitlinien sind keine vollständig reproduzierbaren Patch-Pins; Runner-Releases und Paketversionen sind noch zu verifizieren. Java/Maven und Python bleiben v1. V2 unterstützt noch keine v1-Komponenten, .NET, Browser-only, TypeScript-spezifische oder Arduino-Adapter; diese sind Folgeinkremente dieses PRs. Arduino ist C++/Embedded, Board/FQBN und Core vor Pilot konkretisieren; Hardwareflash verboten. Kein neuer Projektcaller oder Ruleset aktiviert. Negative Reportparser-Tests lokal, vollständige Runner-Negativ-Fixtures und GitHub-Ausführung ausstehend. Die v2-Gate-Inputs müssen direkt aus toJSON(needs) stammen; manipulierbare Caller sind weiterhin keine vertrauenswürdige unabhängige Freigabe. Status: IN IMPLEMENTATION, NICHT MERGE-BEREIT.

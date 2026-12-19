@@ -20,10 +20,33 @@ jobs:
     uses: ./.github/workflows/documentation.yml
     with:
       policy-sha: ${{ github.sha }}
+  bash:
+    uses: ./.github/workflows/bash-ci.yml
+    with:
+      component-id: bash
+      directory: tests/fixtures/bash
+  node:
+    uses: ./.github/workflows/javascript-ci.yml
+    with:
+      component-id: node
+      directory: tests/fixtures/node
+  c:
+    uses: ./.github/workflows/c-ci.yml
+    with:
+      component-id: c
+      directory: tests/fixtures/c
+  polyglot:
+    if: always()
+    needs: [bash, node, c, documentation]
+    uses: ./.github/workflows/quality-gate-v2.yml
+    with:
+      policy-sha: ${{ github.sha }}
+      profile: profiles/polyglot-example.json
+      needs-json: ${{ toJSON(needs) }}
   gate:
     if: always()
-    needs: [python, maven, documentation]
+    needs: [python, maven, documentation, polyglot]
     uses: ./.github/workflows/quality-gate.yml
     with:
-      build-result: ${{ needs.python.result == 'success' && needs.maven.result == 'success' && 'success' || 'failure' }}
+      build-result: ${{ needs.python.result == 'success' && needs.maven.result == 'success' && needs.polyglot.result == 'success' && 'success' || 'failure' }}
       documentation-result: ${{ needs.documentation.result }}

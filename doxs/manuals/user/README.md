@@ -21,3 +21,6 @@ Entwickler, Repository-Verantwortliche und KI-Agenten verwenden gemeinsame CI-St
 
 ## Fehler und Einschränkungen
 Check-Status ist keine menschliche Freigabe. Inhaltliche Dokumentqualität und Architekturkonformität bedürfen der Review. Nicht alle Projekte sind mit unittest/Maven kompatibel; eigene Profile und fachlich geeignete Build-/Testbefehle müssen beim Pilot geprüft werden. Keine automatische Einrichtung von Branch-Schutz, keine private Audit-Übersicht, kein Release oder Deployment. Ein Angreifer mit Schreibrechten am Caller kann die lokale Policy umgehen, wenn diese nicht separat geschützt ist.
+
+## Polyglot v2 – Inkrement 1
+Mehrere deklarierte Komponenten mit eindeutiger ID und sicherem relativem Arbeitsverzeichnis. Bash erfordert .sh-Dateien und Bats-Tests; Node erfordert package-lock.json, lint/build-Skripte und Node-Test-Runner-Tests; CMake erfordert registrierte CTest-Fälle. Nulltests, Skips und fehlende Ergebnisse sind Fehler. V2 ist noch kein vollständiges Release; Python/Java weiter über v1, .NET, Browser und Arduino folgen. Siehe [Plan](../../proposals/polyglot-ci-v2.md).
