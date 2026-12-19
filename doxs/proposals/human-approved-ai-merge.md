@@ -1,5 +1,7 @@
 # Architekturentwurf: menschliche Merge-Freigabe, KI als ausführende Instanz
 
+**Historischer Entwurf:** ADR-007 wurde mit PR #5 gemergt. Die Einschränkung zum letzten Pusher wird durch [ADR-008-Entwurf](two-developer-review-policy.md) nach dessen Annahme auf main abgelöst; alle übrigen Gate-2-Anforderungen bleiben gültig.
+
 Status: Proposed · 19.12.2026 · Basis: main 3614cfafcae3aca053f98c542689360ab57a2bdc. Kein Implementierungscode. Keine Änderung der Berechtigungen oder des geltenden AGENTS.md.
 
 ## Kontext

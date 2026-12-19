@@ -30,10 +30,26 @@ ADR-001 bis ADR-003: Implementierungsentwurf freigegeben für Schritte 1–5; en
 **Begründung:** Begrenzung der Berechtigungen und eindeutige Vertrauensgrenze.
 **Konsequenzen:** App, Berechtigung und Reporting-Lösung erst nach gesonderter Freigabe einrichten.
 
+## ADR-006 – Polyglot CI und Multi-Stack-Profile
+**Status:** Angenommen durch [PR #3](https://github.com/cndrbrbr/dev-standards/pull/3), Merge-SHA 3ce59c43c69689b1bee9fee2c4065d5bbd0cecdc; projektspezifische Rollouts separat.
+**Kontext:** Mehrsprachige Repositories benötigen verschiedene Toolchains und prüfbare Ergebnisse.
+**Entscheidung:** V2-Komponentenliste mit festen IDs, erlaubten Toolchains/Runnern, relativen Pfaden und verpflichtenden Resultaten; separate Adapter und exakter Ergebnismengenabgleich, V1-Defaults und stabiler Gate-Check bleiben erhalten. Positive und negative generische Fixtures in eigener CI. Kein produktives Deployment und keine Flash-Operationen.
+**Alternativen:** Universal-Shell-Input oder kopierte projektspezifische Workflows (zu offen beziehungsweise Drift).
+**Begründung:** Reuse, begrenzte Konfiguration, überprüfbare Resultate und Rückrollbarkeit.
+**Konsequenzen:** Projektcaller und Policy-Pins separat reviewen; generische Fixtures sind kein fachlicher Produktnachweis. [Entwurf und Abnahme](../../proposals/polyglot-ci-v2.md).
+
 ## ADR-007 – Menschliche Entscheidung, KI als Merge-Ausführung
-**Status:** Implementierungskandidat; Gate 1 genehmigt, menschliche Gate-2-Annahme ausstehend. Die Anwendung beginnt erst nach menschlichem Merge dieser Policy. Ergänzt ADR-002 nur hinsichtlich Ausführung, nicht hinsichtlich unabhängiger Freigaben.
+**Status:** Angenommen durch [PR #5](https://github.com/cndrbrbr/dev-standards/pull/5), Merge-SHA 453fb34adf3b02b6daa67ff8518af49f91213cc4. ADR-008 präzisiert die Reviewer-Rolle. Ergänzt ADR-002 nur hinsichtlich Ausführung, nicht hinsichtlich unabhängiger Freigaben.
 **Kontext:** Mehrere Entwickler ermöglichen unabhängige Reviews ohne separate KI-App.
 **Entscheidung:** Menschliches APPROVED auf finaler Head-SHA, unabhängiger berechtigter Reviewer, Pflichtchecks grün, Diskussionen gelöst, aktive Schutzregeln ohne Bypass. Die KI darf anschließend mit bestehender berechtigter Identität ausschließlich den freigegebenen SHA mergen. Kein Konto-/Tokenwechsel, kein selbst erteiltes Review. Kein autonomes, ereignisgetriebenes Auto-Merge.
 **Alternativen:** Manueller Merge; native Auto-Merge-Funktion; separate App-Identität.
 **Begründung:** Entscheidung bleibt menschlich; technische Ausführung kann im bestehenden Teamprozess erfolgen.
 **Konsequenzen:** Konto-Audit trennt KI und Mensch nicht durchgängig. Aktuelle Review- und Regeldaten extern verifizieren, bei Unklarheit stoppen. Keine neue App, keine Änderung an Schutzregeln. Erstmalige Annahme des Standards durch menschlichen Merge; kein Pilot-Live-Merge vor Annahme. [Entwurf und Abnahmeplan](../../proposals/human-approved-ai-merge.md).
+
+## ADR-008 – Menschliche Freigabe im Zweierteam
+**Status:** Implementierungskandidat, Gate 1 genehmigt; Gate 2 ausstehend. Ergänzt ADR-007 nach Annahme auf main.
+**Kontext:** Die zusätzliche letzte-Pusher-Trennung verhinderte bei einem Branch-Update durch den Reviewer die Freigabe im Zweierteam. Variante A wurde im Ruleset durch die Eigentümerin autorisiert.
+**Entscheidung:** Ein tatsächlich menschlicher, autorisierter Reviewer darf letzter Pusher sein, aber nicht PR-Autor. Die KI darf kein menschliches Review erteilen oder vortäuschen und ausschließlich den menschlich freigegebenen finalen SHA mergen. Alle anderen Gate-2-Voraussetzungen bleiben unverändert. Nach neuem reviewbarem Push ist die Freigabe erneut erforderlich.
+**Alternativen:** Dritte Person erzwingen (zu unflexibel); Pflichtreviews abschaffen (abgelehnt).
+**Begründung:** Zwei Entwickler können den Prozess abschließen; menschliche Entscheidungsverantwortung bleibt erhalten.
+**Konsequenzen:** Reviewer kann eigene Nachträge an einem fremden PR freigeben. Kontoidentität allein belegt Menschlichkeit nicht; bei unklarer Evidenz kein KI-Merge. Keine weiteren Rechte- oder Ruleset-Änderungen. [Entwurf und Abnahme](../../proposals/two-developer-review-policy.md).

@@ -28,3 +28,6 @@ PR #3 (Polyglot CI) und PR #5 (ADR-007) sind menschlich gemergt. PR #5: 453fb34a
 Nachweis: [PR #3](https://github.com/cndrbrbr/dev-standards/pull/3), [PR #5](https://github.com/cndrbrbr/dev-standards/pull/5), [Ruleset](https://github.com/cndrbrbr/dev-standards/settings/rules/29980126), [GitHub Review-Regeln](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews).
 
 Rollback: reviewed PR, der ADR-008 und seine Änderungen zurücknimmt; Schutzregeln nicht temporär umgehen. Falls danach technische und textliche Regeln abweichen, explizite Admin-Abstimmung. Bis Gate 1 keine Implementierungsänderung.
+
+## Gate 1 und Umsetzung
+Freigabe zur Implementierung am 19.12.2026 durch UmaruDoma ([Review](https://github.com/cndrbrbr/dev-standards/pull/6#pullrequestreview-6423956412)) und Eigentümerin im Chat, bezogen auf Entwurfs-SHA 427b043366e81351cd2cdf08df1f18eeb56c0679. Gate 2 erfordert neue menschliche finale Freigabe nach Implementierung. Testnachweise siehe [Testbericht](../testing/test-report.md).

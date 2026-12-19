@@ -22,3 +22,9 @@ Inkrement 2: P1/P4 – dotnet-ci, arduino-ci und synthetische Fixtures; P2/P3 �
 Inkrement 3: P1/P2/P3 – python/java-maven und javascript-browser in V2-Profilschema, Caller und exakter Ergebnismenge; P5 – Browser-Positivfixture und lokale negative Reportfälle; Live-Negativfixtures und TypeScript/Lint noch offen.
 
 Abschlussinkrement: P1/P5 – TS- und ESLint-Fixtures, tests/integration/run_negative_fixtures.py, Matrix negative_fixtures; P2/P3 – zehn Komponenten im v2-Profil, strikter Ergebnischeck und Matrixpflicht im stabilen v1-Gate; P6 – V2-Profilvorlage und manuelle Pilot-/Rollback-Anleitung.
+
+| ADR-008 | Nachweis |
+|---|---|
+| M08a | tests/unit/test_merge_evidence.py – test_human_reviewer_may_be_last_pusher |
+| M08b | test_last_pusher_still_requires_human_current_approval, test_review_and_identity, übrige Negativtests |
+| M08c | test_template_consistent, Dokumentationscheck, tatsächliche Actions-Nachweise und menschliches Gate 2 im PR #6 |
