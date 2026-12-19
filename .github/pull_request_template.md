@@ -10,7 +10,7 @@
 - [ ] Testbericht (ausgeführt, erfolgreich, fehlgeschlagen, nicht ausgeführt)
 - [ ] Abweichungen / Ausnahmen dokumentiert
 ## Gate 2
-- [ ] Unabhängige menschliche GitHub-APPROVED-Review auf aktuellem Head; Reviewer berechtigt, nicht Autor/letzter Pusher (Review-URL und SHA)
+- [ ] Unabhängige menschliche GitHub-APPROVED-Review auf aktuellem Head; Reviewer berechtigt, nicht PR-Autor; darf letzter Pusher sein; tatsächliche menschliche Freigabe verifiziert (Review-URL und SHA)
 - [ ] Pflichtchecks aus aktiven Regeln erfolgreich; Diskussionen gelöst, PR aktuell, mergebar und kein Draft
 - [ ] Kein Bypass, keine Selbstfreigabe; bei Änderung/unklarem Nachweis stoppen
 - [ ] Nach Annahme der Merge-Policy: Mensch oder KI mit bestehender Identität und expected_head_sha; Merge-SHA/Akteur dokumentiert

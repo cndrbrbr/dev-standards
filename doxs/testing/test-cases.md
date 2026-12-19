@@ -8,3 +8,7 @@ L02/L03/L11 Inkrement 2: .NET 8 auf Ubuntu und Windows mit echtem TRX; Arduino U
 L01/L04: Python und Maven direkt im v2-Self-Profil und needs. L02/L03: Browser DOM-Test und positive/negative/empty/duplicate Reportfälle. L08: CMake-Line 4 nach dokumentiertem Runner-Mismatch. GitHub-Lauf ausstehend; echte browserbasierte Tests lokal nicht verfügbar.
 
 L02/L03/L08: Negative Fixtures pro neuem Stack (fehlgeschlagene Assertion, Nulltests/fehlende Suite und Skip, plus fehlendes Node-Lockfile, TS-Typfehler, ShellCheck- und Browser-Lint-Fehler). Positive Kontrolle mit demselben Shellschritt und überprüfte Fehlerdiagnosen. L04/L05/L10: v2-Ergebnismenge inklusive TypeScript; stabiles v1-Gate erfordert auch Matrixerfolg. L06/L07: lokale Eingabe- und Pin-Prüfungen, hosted read-only Runner.
+
+M08a: berechtigter tatsächlich menschlicher Reviewer = letzter Pusher, Reviewer ≠ Autor, gültiger aktueller SHA, alle Pflichtchecks grün → zulässig; auch mit fehlendem optionalem Pusher-Auditmetadatum.
+M08b: Reviewer = Autor (case-insensitive), KI-Review/unklare Menschlichkeit, fehlende Berechtigung, stale SHA, Kommentar, fehlende/negative Schutz- oder Checkevidenz → gesperrt, auch wenn Reviewer letzter Pusher ist.
+M08c: AGENTS und Templates konsistent; tatsächliche menschliche Freigabe und SHA-Bindung unverändert. Keine tatsächliche Merge-Ausführung im Unit-Test. Menschliche Abschlussreview separat.

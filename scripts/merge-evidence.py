@@ -22,11 +22,13 @@ def eligible(evidence):
         return False
     if evidence.get("expected_head_sha") != head or evidence.get("review_sha") != head:
         return False
-    identities = [evidence.get(key) for key in ("reviewer", "author", "last_pusher")]
-    if not all(isinstance(x, str) and x.strip() for x in identities):
+    # ADR-008: last_pusher is optional audit metadata, not an authorization fact.
+    # An authorized human may approve another author's PR after updating its branch.
+    identities = [evidence.get(key) for key in ("reviewer", "author")]
+    if not all(isinstance(x, str) and x.strip() and x == x.strip() for x in identities):
         return False
-    reviewer, author, pusher = (x.casefold() for x in identities)
-    if reviewer in {author, pusher} or evidence.get("review_state") != "APPROVED":
+    reviewer, author = (x.casefold() for x in identities)
+    if reviewer == author or evidence.get("review_state") != "APPROVED":
         return False
     required = evidence.get("required_checks")
     results = evidence.get("check_results")

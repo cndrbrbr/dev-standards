@@ -32,3 +32,13 @@
 - Lokal: 25 unittest-Tests erfolgreich, keine Fehler/Skips; JSON-Schema und Workflow-YAML syntaktisch validiert. Node, Browser, TypeScript: npm ci mit Lockfiles und ESLint erfolgreich; TS-Compile und Node-Test erfolgreich. Node und TypeScript: jeweils sechs tatsächliche Adapter-Shellprüfungen in Fixture-Kopien bestanden (positive Kontrolle, fehlgeschlagener Test, keine Tests, Skip, leere Testdatei, fehlendes Lockfile bzw. Typfehler). Alle negativen Fälle lieferten erwarteten Nichtnull-Exit.
 - Neue sieben Runner-Negativ-Fixture-Jobs und TypeScript-Positivjob noch nicht auf diesem neuen Head ausgeführt. Lokale Toolchains für Bats, Chrome, CMake, .NET und Arduino fehlen; Live-Runner-Nachweis erforderlich. Keine pauschale Merge-Bereitschaft: CI auf diesem Head, erneute menschliche Abschlussreview, kein produktiver Pilot/Flash/Deployment.
 - Native Auto-Merge, App-Installation und neue Merge-Policy sind nicht Teil dieses PRs; AGENTS.md auf main ist bis zur tatsächlichen Annahme der separaten Policy unverändert wirksam.
+
+## Verifizierte Annahme von Polyglot v2 und ADR-007
+- PR #3: [Run 11](https://github.com/cndrbrbr/dev-standards/actions/runs/50486087424), 20/20 Jobs auf Implementierungs-Head erfolgreich; Merge 3ce59c43c69689b1bee9fee2c4065d5bbd0cecdc.
+- PR #5 nach Branch-Update: [Run 13](https://github.com/cndrbrbr/dev-standards/actions/runs/50490925332), 20/20 Jobs erfolgreich; Merge 453fb34adf3b02b6daa67ff8518af49f91213cc4. Lokale Evidenzmodell-Tests sind kein Live-Merge-Nachweis.
+- Die älteren Abschnitte dokumentieren Zwischenstände; die beiden PRs sind angenommen. Hardwaretests und konkrete Projektrollouts weiterhin offen.
+
+## ADR-008 – Umsetzung im PR #6
+- Lokal: `python -m unittest discover -s tests -v`: 33 Tests erfolgreich, keine Fehler/Skips. Enthält acht Gate-2-Tests inklusive menschlicher Reviewer = letzter Pusher, fehlendem optionalem Pusher und Negativfällen bei ungültiger Autorisierung.
+- V1-/V2-Dokumentationschecker jeweils sechs Prüfungen erfolgreich (self.json und polyglot-example.json), keine Warnungen. Ein anfänglicher lokaler Report-Datei-Ausgabepfad /tmp war nicht vorhanden; Prüfung ohne Output-Datei erfolgreich wiederholt.
+- GitHub CI für den neuen Implementierungs-Head noch ausstehend; Nachweis wird im PR verlinkt. Kein Live-KI-Merge, keine Rechte- oder Ruleset-Änderung, keine Projektintegration. Menschliche Gate-2-Review auf finalem Head noch erforderlich.
