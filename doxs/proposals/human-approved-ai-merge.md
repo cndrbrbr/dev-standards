@@ -29,3 +29,7 @@ AGENTS.md, arc42, ADR-Register (neuer ADR, vorherige Entscheidungen nicht lösch
 - Status: keine Umsetzung oder Live-Merge-Tests; Gate 1 und finale menschliche Annahme ausstehend.
 
 Quellen: [GitHub Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), [Merge API und SHA](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request).
+
+## Gate 1 und Umsetzung
+
+Gate 1 wurde für den konkreten Entwurf 0e85fc8afe35f952417e6ab07336def5fa4b92ba durch die Eigentümerin erteilt: [Review](https://github.com/cndrbrbr/dev-standards/pull/5#pullrequestreview-6423313822). Umsetzung: AGENTS und Templates, arc42, ADR-007, Handbücher und Tests. Das lokale Evidenzmodell prüft nur bereits vertrauenswürdig verifizierte Eingaben und führt keine API-Schreiboperation aus. Keine App, keine Berechtigungsänderung. Gate 2 ausstehend; Erstmerge durch Menschen.

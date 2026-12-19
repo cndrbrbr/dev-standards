@@ -10,7 +10,7 @@ Entwickler, Repository-Verantwortliche und KI-Agenten verwenden gemeinsame CI-St
 4. Implementieren und testen auf dem PR-Branch. Bei wesentlicher Abweichung neue Freigabe.
 5. Actions-Checks öffnen, Ergebnisse und Artefakte prüfen. Fehlgeschlagene und nicht ausgeführte Tests offen berichten.
 6. Aktuelle Dokumentation, Tests, Risiken und Abweichungen im PR nachweisen.
-7. Menschliche finale Review und Merge (Gate 2).
+7. Unabhängige menschliche finale GitHub-APPROVED-Review auf aktuellem Head (Gate 2). Erst nach Annahme von ADR-007 darf die KI den freigegebenen Head über bestehende Identität mergen.
 
 ## Funktionen / Beispiele
 - Python: unittest entdecken und ausführen; keine Tests oder übersprungene Tests gelten als Fehler.
@@ -21,3 +21,7 @@ Entwickler, Repository-Verantwortliche und KI-Agenten verwenden gemeinsame CI-St
 
 ## Fehler und Einschränkungen
 Check-Status ist keine menschliche Freigabe. Inhaltliche Dokumentqualität und Architekturkonformität bedürfen der Review. Nicht alle Projekte sind mit unittest/Maven kompatibel; eigene Profile und fachlich geeignete Build-/Testbefehle müssen beim Pilot geprüft werden. Keine automatische Einrichtung von Branch-Schutz, keine private Audit-Übersicht, kein Release oder Deployment. Ein Angreifer mit Schreibrechten am Caller kann die lokale Policy umgehen, wenn diese nicht separat geschützt ist.
+
+## Merge nach Gate 2 (Kandidat)
+
+Autor oder letzter Pusher können die erforderliche unabhängige Freigabe nicht selbst erteilen. Ein berechtigtes Teammitglied reviewt den finalen Stand in GitHub mit Approve; bloßer Kommentar und Gate-1-Freigabe genügen nicht. Die KI prüft anschließend alle Pflichtchecks, offene Reviewthreads und aktive Schutzregeln. Bei Änderungen am Head ist neue Prüfung/Freigabe erforderlich. Nur der genehmigte Head wird per SHA-gebundener Merge-API gemergt; die KI meldet Reviewer, freigegebenen SHA und Merge-Commit. Keine separate App, kein Auto-Merge-Schalter. Die Annahme dieses Standards selbst sowie bislang nicht migrierte Projekte verlangen weiterhin menschlichen Merge.

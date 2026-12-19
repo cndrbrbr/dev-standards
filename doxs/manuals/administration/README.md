@@ -41,3 +41,7 @@ Actions-Tab: Job-Logs und Artefakte python-test-report, maven-test-report, docum
 
 ## Backup, Updates, Rollback und Deinstallation
 Code, Profile, Regeln und Dokumentation sind versioniert; GitHub-Konfiguration separat dokumentieren. Neue Version zunächst an Fixtures testen, pin-update PR mit menschlicher Review. Rollback per PR auf früheren bekannten SHA; bei fehlerhafter Policy keine Schutzregeln abschalten. Zum Entfernen Caller und erforderlichen Check koordiniert durch Admin ändern; keine automatische Deinstallation.
+
+## Gate-2-Ausführung (ADR-007, Kandidat)
+
+Die bestehende Identität und deren Rechte unverändert nutzen. Vor einem KI-Merge: auf geschütztem Zielbranch wirksame Policy, unabhängige aktuelle menschliche APPROVED-Review mit Schreibberechtigung, letzte pushende Identität, alle Pflichtchecks mit vertrauenswürdigem Ursprung, Gesprächsauflösung, up-to-date und mergeable prüfen; kein Draft und kein Bypass. Fehlende/unklare Metadaten oder nicht erfolgreiche Check-Resultate sperren. Merge-API mit exakter expected_head_sha; bei Konflikt oder Ablehnung stoppen, nicht blind erneut ausführen. Keine Regeländerung, Review-Dismissal, Force-Push oder zusätzliche App-/Token-Rechte. Review-URL, SHA, Checks, tatsächlicher Actor und Merge-SHA erfassen, private Daten privat halten. Konto-Attribution allein belegt keine menschliche Prüfung. Diese Policy gilt erst nach menschlichem Merge ihrer eigenen Änderung; die bestehende Ruleset-Konfiguration bleibt unverändert.

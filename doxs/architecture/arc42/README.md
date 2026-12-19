@@ -15,7 +15,7 @@ Ziel ist eine persönliche Software Factory: wiederverwendbare GitHub Actions, v
 | R6 | Abweichungen sind explizit dokumentiert; bestehende Projektstrukturen und akzeptierte ADRs bleiben erhalten. |
 | R7 | Standards können kontrolliert aktualisiert, getestet und zurückgerollt werden. |
 
-Stakeholder: Repository-Eigentümerin (Architektur, Freigaben, Merge), Entwickler, KI-Agenten (Entwurf/Implementierung), GitHub Actions (Prüfung), Administratoren (Betrieb).
+Stakeholder: Repository-Eigentümerin (Architektur, Freigaben, Merge), Entwickler, KI-Agenten (Entwurf/Implementierung, nach Annahme der Policy auch Merge-Ausführung), GitHub Actions (Prüfung), Administratoren (Betrieb).
 
 ## 2. Randbedingungen
 - GitHub-gehostete Workflows und unterschiedliche öffentliche/private Repositories; keine Annahme eines bezahlten Tarifs.
@@ -68,7 +68,7 @@ sequenceDiagram
   A->>G: Implementierungscommits im selben PR
   C->>G: Build, Test, Dokumentation und Policy-Status
   H->>G: Review des aktuellen Stands
-  H->>G: Merge nach erfolgreichen Pflichtchecks
+  A->>G: Merge mit erwarteter Head-SHA nach menschlicher Freigabe und erfolgreichen Pflichtchecks
 ```
 Gate 1 ist eine Freigabe des Plans, nicht des späteren Code-SHA. Wesentliche Abweichungen invalidieren die Planfreigabe. Nach Gate 2 werden Reviews bei neuer relevanter Änderung erneut erforderlich (je nach GitHub-Einstellungen). Der Verifier muss vertrauenswürdige Basisregeln verwenden, nicht PR-veränderte Policy. Ein Agent mit bereits erteilten Schreibrechten kann lokal schreiben oder auf Feature-Branches pushen; CI erkennt nachträglich, verhindert das nicht. Strikte Schreibsperre erfordert getrennte Identitäten und eine außerhalb des Agenteneinflusses kontrollierte Berechtigungsvergabe; nicht Teil von v1.
 
@@ -116,3 +116,7 @@ CI: Continuous Integration. CD: Continuous Delivery/Deployment. ADR: Architectur
 
 ## Implementierungsstand auf PR-Branch
 Vorlagen, Profilschema, Checker, Python-/Maven-CI, Dokumentationsworkflow, aggregierter Gate und eigene CI wurden implementiert. Die Pilotprofile, tatsächliche Merge-Sperre, Gate-1-Automatisierung und privater Audit sind nicht eingerichtet. Der Checker prüft formale Struktur und einfache relative Links; Caller-Konfiguration und Policy-Pins bleiben Review-Aufgabe. Die [Testnachweise](../../testing/test-report.md) dokumentieren lokale und ausstehende Prüfungen.
+
+## Merge-Ausführung nach unabhängiger Freigabe (ADR-007, Kandidat)
+
+Gate 1 bleibt unverändert. Gate 2 ist eine echte menschliche GitHub-APPROVED-Review auf dem aktuellen Head; Autor und letzter Pusher sind als unabhängige Reviewer ausgeschlossen. Nach Annahme dieses Standards auf dem Zielbranch darf auch die KI mit der bereits berechtigten GitHub-Identität den Merge ausführen, gebunden an expected_head_sha. GitHub-Regeln ohne Bypass, erforderliche Checks, aufgelöste Diskussionen und aktueller Head sind vor Ausführung erneut zu verifizieren. Die gleiche Kontoidentität für menschliche und KI-Operationen bedeutet eingeschränkte Actor-Attribution; ein reviewed PR oder Bot-Account allein belegt keine Menschlichkeit. Keine App, keine zusätzlichen Schlüssel, keine Änderung an Branch-Schutz. Der erste Merge dieser Policy bleibt menschlich. Siehe [Entwurf](../../proposals/human-approved-ai-merge.md).

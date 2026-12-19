@@ -29,3 +29,11 @@ ADR-001 bis ADR-003: Implementierungsentwurf freigegeben für Schritte 1–5; en
 **Alternativen:** Öffentliche Dashboard-Ausgabe (Datenschutzrisiko), breit berechtigter persönlicher Token (unnötig großes Schadenspotenzial), manuelle Berichte (kein kontinuierlicher Überblick).
 **Begründung:** Begrenzung der Berechtigungen und eindeutige Vertrauensgrenze.
 **Konsequenzen:** App, Berechtigung und Reporting-Lösung erst nach gesonderter Freigabe einrichten.
+
+## ADR-007 – Menschliche Entscheidung, KI als Merge-Ausführung
+**Status:** Implementierungskandidat; Gate 1 genehmigt, menschliche Gate-2-Annahme ausstehend. Die Anwendung beginnt erst nach menschlichem Merge dieser Policy. Ergänzt ADR-002 nur hinsichtlich Ausführung, nicht hinsichtlich unabhängiger Freigaben.
+**Kontext:** Mehrere Entwickler ermöglichen unabhängige Reviews ohne separate KI-App.
+**Entscheidung:** Menschliches APPROVED auf finaler Head-SHA, unabhängiger berechtigter Reviewer, Pflichtchecks grün, Diskussionen gelöst, aktive Schutzregeln ohne Bypass. Die KI darf anschließend mit bestehender berechtigter Identität ausschließlich den freigegebenen SHA mergen. Kein Konto-/Tokenwechsel, kein selbst erteiltes Review. Kein autonomes, ereignisgetriebenes Auto-Merge.
+**Alternativen:** Manueller Merge; native Auto-Merge-Funktion; separate App-Identität.
+**Begründung:** Entscheidung bleibt menschlich; technische Ausführung kann im bestehenden Teamprozess erfolgen.
+**Konsequenzen:** Konto-Audit trennt KI und Mensch nicht durchgängig. Aktuelle Review- und Regeldaten extern verifizieren, bei Unklarheit stoppen. Keine neue App, keine Änderung an Schutzregeln. Erstmalige Annahme des Standards durch menschlichen Merge; kein Pilot-Live-Merge vor Annahme. [Entwurf und Abnahmeplan](../../proposals/human-approved-ai-merge.md).

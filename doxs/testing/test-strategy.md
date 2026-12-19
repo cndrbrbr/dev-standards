@@ -1,2 +1,4 @@
 # Teststrategie
 Unit: Checker mit temporären harmlosen Dateien. Integration: Gate-Entscheidungsmatrix gegen tatsächlichen Shell-Code, Pins und read-only Permissions statisch. E2E: eigener CI-Run mit Python- und Maven-Fixture, Documentation-Workflow und aggregiertem Gate. Negativfälle: fehlende Dateien, abgelaufene Ausnahme, falsche Typen/Runtimes, fehlende/übersprungene Checks, Link- und Pfadfehler. Keine produktiven Daten. Live-Pilot-Tests, Schutzregeln, Rechte und Laufzeiten erst nach separat genehmigter Migration.
+
+ADR-007: deterministisches lokales Gate-2-Evidenzmodell mit Positiv- und Negativfällen; kein API-Client und keine vertrauenswürdige Metadatenerhebung. Live-Abnahme erst nach menschlicher Annahme der Policy in einem expliziten Pilot: echte aktuelle Review, Pflichtchecks/Ruleset, Head-Konflikte, Audit-Log. Kein Merge aus Tests.

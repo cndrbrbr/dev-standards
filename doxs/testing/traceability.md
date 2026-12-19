@@ -9,3 +9,6 @@
 | R6 | T04, T05 | Profilschema / Checker |
 | R7 | T07, T12 | SHA-Pins und Gate |
 Ergebnis siehe [Testbericht](test-report.md).
+
+| ADR-007 | M01–M06 | scripts/merge-evidence.py, test_merge_evidence.py, AGENTS und Templates; nur synthetische Evidenz |
+| ADR-007 Live | M07 | Open: reale GitHub-Review, Ruleset, Merge-API und Audit nach Annahme |
