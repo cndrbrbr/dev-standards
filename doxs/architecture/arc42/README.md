@@ -116,3 +116,6 @@ CI: Continuous Integration. CD: Continuous Delivery/Deployment. ADR: Architectur
 
 ## Implementierungsstand auf PR-Branch
 Vorlagen, Profilschema, Checker, Python-/Maven-CI, Dokumentationsworkflow, aggregierter Gate und eigene CI wurden implementiert. Die Pilotprofile, tatsächliche Merge-Sperre, Gate-1-Automatisierung und privater Audit sind nicht eingerichtet. Der Checker prüft formale Struktur und einfache relative Links; Caller-Konfiguration und Policy-Pins bleiben Review-Aufgabe. Die [Testnachweise](../../testing/test-report.md) dokumentieren lokale und ausstehende Prüfungen.
+
+## Vorgeschlagene Erweiterung: Polyglot CI v2
+Stand 19.12.2026: Die v1-Implementierung wurde auf main gemergt (3614cfa); der Standardbranch besitzt ein aktives Ruleset. [Polyglot CI v2](../../proposals/polyglot-ci-v2.md) ist ein nicht freigegebener Entwurf für sprachspezifische Adapter und mehrere Komponenten pro Repository. Ergänzt arc42 Kapitel 2, 4–8, 10–11 ohne vorhandene ADRs zu ersetzen. Bestehende v1-Pins und Gate-Checknamen bleiben kompatibel; geplante neue Workflows sind nicht verfügbar. Freigabe und Implementierung folgen erst nach Prüfung des Entwurfs.
