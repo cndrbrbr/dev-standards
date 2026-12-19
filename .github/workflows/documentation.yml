@@ -1,0 +1,44 @@
+name: Reusable documentation
+on:
+  workflow_call:
+    inputs:
+      policy-sha:
+        required: true
+        type: string
+      profile:
+        type: string
+        default: profiles/self.json
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate immutable policy reference
+        env:
+          POLICY_SHA: ${{ inputs.policy-sha }}
+        run: '[[ "$POLICY_SHA" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          repository: cndrbrbr/dev-standards
+          ref: ${{ inputs.policy-sha }}
+          path: policy
+          persist-credentials: false
+      - name: Check documentation
+        env:
+          PROFILE: ${{ inputs.profile }}
+          POLICY_SHA: ${{ inputs.policy-sha }}
+        run: |
+          python3 policy/scripts/check-standards.py --root project --profile "$PROFILE" --project-sha "$GITHUB_SHA" --policy-sha "$POLICY_SHA" --output documentation-report.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: documentation-report
+          path: documentation-report.json
+          if-no-files-found: warn
+          retention-days: 7

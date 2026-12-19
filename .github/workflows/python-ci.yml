@@ -1,0 +1,51 @@
+name: Reusable Python CI
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        type: string
+        default: '3.12'
+      install-project:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate runtime
+        env:
+          RUNTIME: ${{ inputs.python-version }}
+        run: |
+          case "$RUNTIME" in 3.11|3.12|3.13) ;; *) exit 1 ;; esac
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ inputs.python-version }}
+      - name: Install project
+        if: inputs.install-project
+        run: python -m pip install .
+      - name: Run unittest (nonempty)
+        run: |
+          set -o pipefail
+          python - <<'PY' 2>&1 | tee python-test-report.txt
+          import unittest, sys
+          suite = unittest.defaultTestLoader.discover("tests")
+          count = suite.countTestCases()
+          if not count:
+              sys.exit("No tests discovered")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          print(f"Discovered: {count}; executed: {result.testsRun}; skipped: {len(result.skipped)}")
+          sys.exit(0 if result.wasSuccessful() and not result.skipped else 1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: python-test-report
+          path: python-test-report.txt
+          if-no-files-found: warn
+          retention-days: 7

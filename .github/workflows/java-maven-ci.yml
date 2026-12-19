@@ -1,0 +1,68 @@
+name: Reusable Java Maven CI
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        type: string
+        default: '21'
+      maven-profile:
+        type: string
+        default: ''
+      project-directory:
+        type: string
+        default: '.'
+permissions:
+  contents: read
+jobs:
+  maven:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
+      - name: Validate parameters
+        env:
+          RUNTIME: ${{ inputs.java-version }}
+          PROFILE: ${{ inputs.maven-profile }}
+          ROOT: ${{ inputs.project-directory }}
+        run: |
+          case "$RUNTIME" in 17|21|25) ;; *) exit 1 ;; esac
+          [[ "$PROFILE" =~ ^[A-Za-z0-9_-]*$ ]]
+          python3 - <<'PY'
+          import os, pathlib
+          root = pathlib.Path.cwd().resolve()
+          path = (root / os.environ["ROOT"]).resolve()
+          if not path.is_relative_to(root) or not (path / "pom.xml").is_file():
+              raise SystemExit("Invalid Maven project directory")
+          PY
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+      - name: Maven verify
+        env:
+          PROFILE: ${{ inputs.maven-profile }}
+          ROOT: ${{ inputs.project-directory }}
+        run: |
+          set -euo pipefail
+          cd -- "$ROOT"
+          args=()
+          if [[ -n "$PROFILE" ]]; then args+=("-P$PROFILE"); fi
+          mvn -B verify -DfailIfNoTests=true "${args[@]}"
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          files=list(pathlib.Path(".").glob("**/target/surefire-reports/TEST-*.xml"))
+          totals=[ET.parse(f).getroot().attrib for f in files]
+          n=sum(int(x.get("tests",0)) for x in totals)
+          skipped=sum(int(x.get("skipped",0)) for x in totals)
+          if n == 0 or skipped: raise SystemExit("Missing or skipped mandatory tests")
+          print(f"Maven tests: {n}; skipped: {skipped}")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: maven-test-report
+          path: '**/target/surefire-reports/TEST-*.xml'
+          if-no-files-found: warn
+          retention-days: 7
