@@ -110,7 +110,10 @@
               "javascript-node",
               "c-cmake",
               "dotnet",
-              "arduino"
+              "arduino",
+              "python",
+              "java-maven",
+              "javascript-browser"
             ]
           },
           "runtime": {
@@ -192,7 +195,8 @@
               "properties": {
                 "runtime": {
                   "enum": [
-                    "3"
+                    "3",
+                    "4"
                   ]
                 },
                 "test_mode": {
@@ -249,6 +253,83 @@
                 },
                 "test_mode": {
                   "const": "compile-host-ctest"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "python"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "3.11",
+                    "3.12",
+                    "3.13"
+                  ]
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                },
+                "test_mode": {
+                  "const": "unittest"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "java-maven"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "17",
+                    "21",
+                    "25"
+                  ]
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                },
+                "test_mode": {
+                  "const": "surefire"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "javascript-browser"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "22",
+                    "24"
+                  ]
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                },
+                "test_mode": {
+                  "const": "chrome-dom"
                 }
               }
             }

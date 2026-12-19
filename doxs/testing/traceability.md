@@ -18,3 +18,5 @@ Ergebnis siehe [Testbericht](test-report.md).
 | P5/P6 | erste Fixtures, Reportparser-Tests; Runner-Negativtests, Rollout/Rollback offen |
 
 Inkrement 2: P1/P4 – dotnet-ci, arduino-ci und synthetische Fixtures; P2/P3 – erweiterte Profilkombinationen und exakte needs-IDs; P5 – test_polyglot Report-Negativfälle, Runner-Nachweis ausstehend.
+
+Inkrement 3: P1/P2/P3 – python/java-maven und javascript-browser in V2-Profilschema, Caller und exakter Ergebnismenge; P5 – Browser-Positivfixture und lokale negative Reportfälle; Live-Negativfixtures und TypeScript/Lint noch offen.

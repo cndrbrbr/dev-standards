@@ -27,3 +27,6 @@ Mehrere deklarierte Komponenten mit eindeutiger ID und sicherem relativem Arbeit
 
 ### Inkrement 2
 C#/.NET 8 mit synthetischen xUnit-Tests, TRX-Auswertung und Linux-/Windows-Testjobs; Arduino Uno: Sketch kompilieren und reine Logik auf dem Host mit CTest testen, kein Flashen. Das Uno-Board ist nur eine generische Fixture, keine Festlegung für deine Projekte. Bis Runnernachweise vorliegen kein produktiver Einsatz.
+
+### Inkrement 3
+Python und Java/Maven lassen sich nun im selben v2-Profil neben .NET, Bash, Node, Arduino und C deklarieren. Browser-only JavaScript wird mit einem lokal gestarteten Testserver, einem echten Headless-Browser und einem maschinenlesbaren, nichtleeren Testreport geprüft. Nicht mit einem vollständigen projektbezogenen Lint-/TypeScript-Build verwechseln. Keine produktive Integration vor Runnernachweisen.

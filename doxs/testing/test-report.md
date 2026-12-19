@@ -21,3 +21,8 @@
 - Lokal: 24 unittest-Tests erfolgreich, keine Skips; inklusive neuer TRX-/Arduino-Host-Reportparser mit positiven, fehlenden, übersprungenen und fehlgeschlagenen Testberichten. Schema/YAML syntaktisch validiert. C++-Hostfixture mit g++ -Wall -Wextra -Werror gebaut und erfolgreich ausgeführt.
 - .NET SDK, Arduino CLI sowie CMake/CTest lokal nicht vorhanden: .NET-Restore/Build/Test auf Ubuntu und Windows, Arduino-Firmwarecompile/-Host-CTest und CMake-Korrektur in nächstem Runnerlauf ausstehend.
 - Fehlende vollständige Negativ-Fixtures und weitere Adapter (browser-only/TypeScript/v1-in-v2) verhindern finale Abnahme. Keine Hardwaretests, kein Flashen, kein Deployment.
+
+## Polyglot v2 – Inkrement 3, 19.12.2026
+- [Runner-Lauf 7](https://github.com/cndrbrbr/dev-standards/actions/runs/50482849423): .NET Linux und Windows, Arduino-Firmwarecompile/Host-CTest, Bash, Node, Python, Maven und Dokumentation erfolgreich. C fehlgeschlagen: /usr/bin/cmake 4.2.3 statt geforderter 3.x. Beide Gates blockierten korrekt. CMake 4 als ausdrücklich zulässige Release-Linie ergänzt und Self-Profil auf 4 gesetzt; neue Runner-Ausführung ausstehend.
+- Lokal: 25 unittest-Tests erfolgreich, keine Fehler/Skips (einschließlich Browser-Reportparser positiv, leer, fehlgeschlagen, skipped, doppelt, fehlend); beide Browser-JS-Module mit node --check erfolgreich. YAML und v2-Schema syntaktisch validiert. GitHub-Runner-Browsertest lokal nicht ausgeführt (Chrome nicht verfügbar).
+- Python/Maven v2 und Browser-Positivfixture im neuen CI-Self-Profil; Runner-Nachweis ausstehend. Vollständige Runner-Negativ-Fixtures, vollständiger Browser-Lint-/TypeScript-Stack und projektspezifische Rollouts offen; keine finale Merge-Freigabe.

@@ -12,7 +12,7 @@ class PolyglotTest(unittest.TestCase):
         self.profile=json.loads((ROOT/"profiles/polyglot-example.json").read_text())
     def test_exact_results(self):
         ids=expected_ids(ROOT,self.profile)
-        self.assertEqual(ids,{"bash","node","c","dotnet_linux","dotnet_windows","arduino"})
+        self.assertEqual(ids,{"bash","node","c","dotnet_linux","dotnet_windows","arduino","python","maven","browser"})
         good={i:"success" for i in ids}
         require_results(ids,good,"success")
         missing=dict(good)
@@ -65,3 +65,7 @@ class ReportTest(unittest.TestCase):
     def test_arduino_report(self):
         for report,passed in [("<testsuite><testcase/></testsuite>",True),("<testsuite/>",False),("<testsuite><testcase><skipped/></testcase></testsuite>",False),("<testsuite><testcase><failure/></testcase></testsuite>",False),("",False)]:
             with self.subTest(report=report): self.verify("arduino-ci.yml",report,passed)
+    def test_browser_report(self):
+        positive='<pre id="standards-test-report">[{"name":"click","status":"passed"}]</pre>'
+        for report,passed in [(positive,True),(positive.replace('passed','failed'),False),(positive.replace('passed','skipped'),False),('<pre id="standards-test-report">[]</pre>',False),(positive+positive,False),("",False)]:
+            with self.subTest(report=report): self.verify("browser-ci.yml",report,passed)

@@ -4,3 +4,5 @@ Unit: Checker mit temporären harmlosen Dateien. Integration: Gate-Entscheidungs
 Polyglot v2: L01–L12 gemäß [Plan](../proposals/polyglot-ci-v2.md). Unit-Tests für Profil, Ergebnismenge und echte eingebettete Reportparser; Positiv-Fixtures Bash/Node/CMake. Fehlerhafte Reportbeispiele sind keine vollständigen Runner-E2E-Negativtests; diese bleiben Pflicht vor Abnahme.
 
 Inkrement 2: .NET-TRX und Arduino-Host-CTest Reportparser mit Erfolgs-, Fehler-, Skip- und fehlenden Berichten; synthetische positive Fixtures auf Linux/Windows bzw. Ubuntu. Compile ohne Gerät; lokale GCC-Hostlogik allein ist kein Firmware-Compile-Nachweis.
+
+Inkrement 3: tatsächlicher DOM-Test per Chrome aus lokalem HTTP-Server; Reportparser-Positiv/Negativtests, kein Ersatz für Runner-E2E. Python/Maven im exakten v2-Ergebnissatz und mit v1-Defaultverhalten. CMake 4 explizit im Profil. Vollständige Negativ-Fixtures auf Runnern weiter Pflicht.

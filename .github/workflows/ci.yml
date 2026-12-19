@@ -34,6 +34,7 @@ jobs:
     uses: ./.github/workflows/c-ci.yml
     with:
       component-id: c
+      runtime: '4'
       directory: tests/fixtures/c
   dotnet_linux:
     uses: ./.github/workflows/dotnet-ci.yml
@@ -52,9 +53,14 @@ jobs:
     with:
       component-id: arduino
       directory: tests/fixtures/arduino
+  browser:
+    uses: ./.github/workflows/browser-ci.yml
+    with:
+      component-id: browser
+      directory: tests/fixtures/browser
   polyglot:
     if: always()
-    needs: [bash, node, c, dotnet_linux, dotnet_windows, arduino, documentation]
+    needs: [python, maven, bash, node, c, dotnet_linux, dotnet_windows, arduino, browser, documentation]
     uses: ./.github/workflows/quality-gate-v2.yml
     with:
       policy-sha: ${{ github.sha }}

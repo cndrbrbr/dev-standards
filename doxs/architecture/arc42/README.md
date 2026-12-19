@@ -125,3 +125,6 @@ Gate 1 für den Entwurf von PR #3 wurde erteilt. Inkrement 1 implementiert getre
 
 ### Inkrement 2
 Erweitert v2 mit .NET SDK 8.0 für Ubuntu/Windows und Arduino-CLI 1.5.1 / AVR-Core 1.8.6 für die synthetische Uno-Fixture. Embedded-Compile und Host-CTest sind Pflicht; Hardware-Upload ist nicht Teil der CI. Die CMake-3-Toolchain wird explizit aus dem Ubuntu-Systempaket gewählt, da der Runner standardmäßig CMake 4.5.1 anbietet. Weitere Adapter und Runnernachweise bleiben offen.
+
+### Inkrement 3
+V2 umfasst jetzt auch die existierenden Python-unittest und Java-Maven-Adapter mit optionalen komponentenspezifischen Inputs und Artefakten sowie browser-only JavaScript (lokaler HTTP-Testserver und Chrome Headless DOM-Nachweis). CMake-Release-Linie 4 ist für den Self-Test explizit gewählt; 3.x bleibt mit Versionsprüfung erlaubt, auf inkompatiblem Runner schlägt der Check weiterhin fehl. Node-Browser-Syntax ist kein Ersatz für vollständiges Linting; TypeScript-/Lint-Profil und vollständige Runner-Negativ-Fixtures bleiben offen. Kein Rollout.

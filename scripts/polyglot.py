@@ -8,7 +8,10 @@ import re
 MODES = {
     "bash": ({"5"}, {"ubuntu-latest"}, "bats"),
     "javascript-node": ({"22", "24"}, {"ubuntu-latest"}, "node-test"),
-    "c-cmake": ({"3"}, {"ubuntu-latest"}, "ctest"),
+    "python": ({"3.11", "3.12", "3.13"}, {"ubuntu-latest"}, "unittest"),
+    "java-maven": ({"17", "21", "25"}, {"ubuntu-latest"}, "surefire"),
+    "javascript-browser": ({"22", "24"}, {"ubuntu-latest"}, "chrome-dom"),
+    "c-cmake": ({"3", "4"}, {"ubuntu-latest"}, "ctest"),
     "dotnet": ({"8.0"}, {"ubuntu-latest", "windows-latest"}, "trx"),
     "arduino": ({"uno-avr-1.8.6"}, {"ubuntu-latest"}, "compile-host-ctest"),
 }
