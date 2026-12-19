@@ -1,0 +1,17 @@
+{
+  "name": "standards-typescript-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "eslint": "10.17.0",
+    "@typescript-eslint/parser": "8.76.0",
+    "@types/node": "22.15.3"
+  }
+}

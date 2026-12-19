@@ -7,6 +7,7 @@ import re
 # unsupported stack. Versions are toolchain release lines, not exact patches.
 MODES = {
     "bash": ({"5"}, {"ubuntu-latest"}, "bats"),
+    "typescript-node": ({"22", "24"}, {"ubuntu-latest"}, "typescript-compiled-test"),
     "javascript-node": ({"22", "24"}, {"ubuntu-latest"}, "node-test"),
     "python": ({"3.11", "3.12", "3.13"}, {"ubuntu-latest"}, "unittest"),
     "java-maven": ({"17", "21", "25"}, {"ubuntu-latest"}, "surefire"),

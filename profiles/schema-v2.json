@@ -113,7 +113,8 @@
               "arduino",
               "python",
               "java-maven",
-              "javascript-browser"
+              "javascript-browser",
+              "typescript-node"
             ]
           },
           "runtime": {
@@ -330,6 +331,31 @@
                 },
                 "test_mode": {
                   "const": "chrome-dom"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "typescript-node"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "22",
+                    "24"
+                  ]
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                },
+                "test_mode": {
+                  "const": "typescript-compiled-test"
                 }
               }
             }

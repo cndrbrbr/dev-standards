@@ -81,6 +81,14 @@
       "runner": "ubuntu-latest",
       "directory": "tests/fixtures/browser",
       "test_mode": "chrome-dom"
+    },
+    {
+      "id": "typescript",
+      "stack": "typescript-node",
+      "runtime": "22",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/typescript",
+      "test_mode": "typescript-compiled-test"
     }
   ]
 }

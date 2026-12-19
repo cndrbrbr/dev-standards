@@ -52,7 +52,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -d '' scripts < <(find . -type f \( -name '*.js' -o -name '*.mjs' \) -print0)
+          test -f package-lock.json
+          npm ci --ignore-scripts
+          npm run lint
+          mapfile -d '' scripts < <(find . -path './node_modules' -prune -o -type f \( -name '*.js' -o -name '*.mjs' \) -print0)
           (("${#scripts[@]}" > 0))
           for script in "${scripts[@]}"; do node --check "$script"; done
           test -f tests/index.html

@@ -20,3 +20,5 @@ Ergebnis siehe [Testbericht](test-report.md).
 Inkrement 2: P1/P4 – dotnet-ci, arduino-ci und synthetische Fixtures; P2/P3 – erweiterte Profilkombinationen und exakte needs-IDs; P5 – test_polyglot Report-Negativfälle, Runner-Nachweis ausstehend.
 
 Inkrement 3: P1/P2/P3 – python/java-maven und javascript-browser in V2-Profilschema, Caller und exakter Ergebnismenge; P5 – Browser-Positivfixture und lokale negative Reportfälle; Live-Negativfixtures und TypeScript/Lint noch offen.
+
+Abschlussinkrement: P1/P5 – TS- und ESLint-Fixtures, tests/integration/run_negative_fixtures.py, Matrix negative_fixtures; P2/P3 – zehn Komponenten im v2-Profil, strikter Ergebnischeck und Matrixpflicht im stabilen v1-Gate; P6 – V2-Profilvorlage und manuelle Pilot-/Rollback-Anleitung.

@@ -8,6 +8,9 @@ on:
       directory:
         type: string
         required: true
+      test-mode:
+        type: string
+        default: 'node-test'
       runtime:
         type: string
         default: '22'
@@ -26,10 +29,12 @@ jobs:
           DIRECTORY: ${{ inputs.directory }}
           ID: ${{ inputs.component-id }}
           RUNTIME: ${{ inputs.runtime }}
+          TEST_MODE: ${{ inputs.test-mode }}
         shell: bash
         run: |
           [[ "$ID" =~ ^[a-z][a-z0-9_]{0,39}$ && "$ID" != documentation ]]
           case "$RUNTIME" in 22|24) ;; *) exit 1 ;; esac
+          case "$TEST_MODE" in node-test|typescript-compiled-test) ;; *) exit 1 ;; esac
           python3 - <<'PYCODE'
           import os,pathlib,re,sys
           raw=os.environ["DIRECTORY"]
@@ -49,14 +54,26 @@ jobs:
           node-version: ${{ inputs.runtime }}
       - name: Install, lint, build and test
         working-directory: ${{ inputs.directory }}
+        env:
+          TEST_MODE: ${{ inputs.test-mode }}
         shell: bash
         run: |
           set -euo pipefail
           test -f package-lock.json
           npm ci --ignore-scripts
           npm run lint
+          if [[ "$TEST_MODE" == typescript-compiled-test ]]; then
+            [[ ! -L dist ]]
+            rm -rf -- dist
+          fi
           npm run build
-          node --test --test-reporter=tap | tee "$RUNNER_TEMP/adapter-report.txt"
+          case "$TEST_MODE" in
+            node-test) node --test --test-reporter=tap | tee "$RUNNER_TEMP/adapter-report.txt" ;;
+            typescript-compiled-test)
+              test -d dist
+              node --test --test-reporter=tap 'dist/**/*.test.js' | tee "$RUNNER_TEMP/adapter-report.txt" ;;
+            *) exit 1 ;;
+          esac
           python3 - "$RUNNER_TEMP/adapter-report.txt" <<'PYCODE'
           import pathlib,re,sys
           s=pathlib.Path(sys.argv[1]).read_text()
@@ -65,7 +82,10 @@ jobs:
               matches=re.findall(r"^# "+key+r" (\d+)\s*$",s,re.M)
               if len(matches)!=1: sys.exit("Missing or duplicate TAP counts")
               counts[key]=int(matches[0])
-          if not counts["tests"] or counts["pass"]!=counts["tests"] or any(counts[k] for k in ("fail","cancelled","skipped","todo")):
+          subtests=re.findall(r"^\s*# Subtest: (.+)$",s,re.M)
+          # Node may count an empty test file as a passing file subtest.
+          named=[name for name in subtests if not re.search(r"\.(?:js|cjs|mjs|ts)$",name)]
+          if not named or not counts["tests"] or counts["pass"]!=counts["tests"] or any(counts[k] for k in ("fail","cancelled","skipped","todo")):
               sys.exit("Empty, failed or skipped Node tests")
           PYCODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

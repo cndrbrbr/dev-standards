@@ -12,7 +12,7 @@ class PolyglotTest(unittest.TestCase):
         self.profile=json.loads((ROOT/"profiles/polyglot-example.json").read_text())
     def test_exact_results(self):
         ids=expected_ids(ROOT,self.profile)
-        self.assertEqual(ids,{"bash","node","c","dotnet_linux","dotnet_windows","arduino","python","maven","browser"})
+        self.assertEqual(ids,{"bash","node","c","dotnet_linux","dotnet_windows","arduino","python","maven","browser","typescript"})
         good={i:"success" for i in ids}
         require_results(ids,good,"success")
         missing=dict(good)
@@ -52,8 +52,8 @@ class ReportTest(unittest.TestCase):
         for report,passed in [("1..1\nok 1 good\n",True),("1..0\n",False),("1..1\nok 1 bad # skip disabled\n",False),("1..1\nnot ok 1 bad\n",False),("",False)]:
             with self.subTest(report=report): self.verify("bash-ci.yml",report,passed)
     def test_node_report(self):
-        positive="# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n"
-        for report,passed in [(positive,True),(positive.replace("# skipped 0","# skipped 1"),False),(positive.replace("# tests 1","# tests 0"),False),(positive.replace("# fail 0","# fail 1"),False),("",False)]:
+        positive="# Subtest: increments\n# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n"
+        for report,passed in [(positive,True),(positive.replace("increments","empty.test.js"),False),(positive.replace("# skipped 0","# skipped 1"),False),(positive.replace("# tests 1","# tests 0"),False),(positive.replace("# fail 0","# fail 1"),False),("",False)]:
             with self.subTest(report=report): self.verify("javascript-ci.yml",report,passed)
     def test_c_report(self):
         for report,passed in [("<testsuite><testcase/></testsuite>",True),("<testsuite/>",False),("<testsuite><testcase><skipped/></testcase></testsuite>",False),("<testsuite><testcase><failure/></testcase></testsuite>",False),("",False)]:

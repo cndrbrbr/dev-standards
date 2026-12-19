@@ -6,3 +6,5 @@ Polyglot v2: L01–L12 gemäß [Plan](../proposals/polyglot-ci-v2.md). Unit-Test
 Inkrement 2: .NET-TRX und Arduino-Host-CTest Reportparser mit Erfolgs-, Fehler-, Skip- und fehlenden Berichten; synthetische positive Fixtures auf Linux/Windows bzw. Ubuntu. Compile ohne Gerät; lokale GCC-Hostlogik allein ist kein Firmware-Compile-Nachweis.
 
 Inkrement 3: tatsächlicher DOM-Test per Chrome aus lokalem HTTP-Server; Reportparser-Positiv/Negativtests, kein Ersatz für Runner-E2E. Python/Maven im exakten v2-Ergebnissatz und mit v1-Defaultverhalten. CMake 4 explizit im Profil. Vollständige Negativ-Fixtures auf Runnern weiter Pflicht.
+
+Abschlussinkrement: read-only Matrix negative_fixtures (Bash, Node, TypeScript, Browser, C, .NET, Arduino), tatsächlicher Adapter-Testschritt aus reviewed Workflow-YAML gegen temporäre Fixture-Kopien, positive Kontrolle, negative Failure/Empty/Skip und passende Fehlerdiagnose. Kein PR-gesteuerter Sollfehlerinput für Produktionscaller. Gate-v1 aggregiert zusätzlich den Matrixerfolg. Lokal Node/TS auf Node 24, Runner-Matrix auf Ubuntu mit passenden Toolchains; Windows-Positivfixture separat.

@@ -128,3 +128,6 @@ Erweitert v2 mit .NET SDK 8.0 für Ubuntu/Windows und Arduino-CLI 1.5.1 / AVR-Co
 
 ### Inkrement 3
 V2 umfasst jetzt auch die existierenden Python-unittest und Java-Maven-Adapter mit optionalen komponentenspezifischen Inputs und Artefakten sowie browser-only JavaScript (lokaler HTTP-Testserver und Chrome Headless DOM-Nachweis). CMake-Release-Linie 4 ist für den Self-Test explizit gewählt; 3.x bleibt mit Versionsprüfung erlaubt, auf inkompatiblem Runner schlägt der Check weiterhin fehl. Node-Browser-Syntax ist kein Ersatz für vollständiges Linting; TypeScript-/Lint-Profil und vollständige Runner-Negativ-Fixtures bleiben offen. Kein Rollout.
+
+### Abschlussinkrement
+V2 ergänzt TypeScript kompiliert über tsc und Node-Test-Runner sowie ESLint mit verpflichtendem npm-Lockfile für Node/Browser/TypeScript. Der neue Self-CI-Negativtestjob übt tatsächliche Adapter-Shellschritte in isolierten temporären Kopien aus. Er prüft positive Kontrolle und erwartete absichtliche Fehler, keinen beliebigen Infrastrukturfehler; der stabile v1-Gate verlangt diese Nachweise zusätzlich. Externes Rollout, echte Hardware und projektspezifische UI-Tests bleiben separat. Siehe [ADR-006 und Entwurf](../../proposals/polyglot-ci-v2.md).

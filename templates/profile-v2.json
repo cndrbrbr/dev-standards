@@ -1,0 +1,94 @@
+{
+  "version": 2,
+  "paths": {
+    "agents": "AGENTS.md",
+    "architecture": "doxs/architecture/arc42/README.md",
+    "adr": "doxs/architecture/adr/README.md",
+    "admin": "doxs/manuals/administration/README.md",
+    "user": "doxs/manuals/user/README.md",
+    "test_report": "doxs/testing/test-report.md"
+  },
+  "exceptions": [],
+  "components": [
+    {
+      "id": "bash",
+      "stack": "bash",
+      "runtime": "5",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/bash",
+      "test_mode": "bats"
+    },
+    {
+      "id": "node",
+      "stack": "javascript-node",
+      "runtime": "22",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/node",
+      "test_mode": "node-test"
+    },
+    {
+      "id": "c",
+      "stack": "c-cmake",
+      "runtime": "4",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/c",
+      "test_mode": "ctest"
+    },
+    {
+      "id": "dotnet_linux",
+      "stack": "dotnet",
+      "runtime": "8.0",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/dotnet",
+      "test_mode": "trx"
+    },
+    {
+      "id": "dotnet_windows",
+      "stack": "dotnet",
+      "runtime": "8.0",
+      "runner": "windows-latest",
+      "directory": "tests/fixtures/dotnet",
+      "test_mode": "trx"
+    },
+    {
+      "id": "arduino",
+      "stack": "arduino",
+      "runtime": "uno-avr-1.8.6",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/arduino",
+      "test_mode": "compile-host-ctest"
+    },
+    {
+      "id": "python",
+      "stack": "python",
+      "runtime": "3.12",
+      "runner": "ubuntu-latest",
+      "directory": ".",
+      "test_mode": "unittest"
+    },
+    {
+      "id": "maven",
+      "stack": "java-maven",
+      "runtime": "21",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/maven",
+      "test_mode": "surefire"
+    },
+    {
+      "id": "browser",
+      "stack": "javascript-browser",
+      "runtime": "22",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/browser",
+      "test_mode": "chrome-dom"
+    },
+    {
+      "id": "typescript",
+      "stack": "typescript-node",
+      "runtime": "22",
+      "runner": "ubuntu-latest",
+      "directory": "tests/fixtures/typescript",
+      "test_mode": "typescript-compiled-test"
+    }
+  ]
+}
