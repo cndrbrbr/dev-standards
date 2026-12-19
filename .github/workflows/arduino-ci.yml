@@ -1,0 +1,74 @@
+name: Reusable arduino CI
+on:
+  workflow_call:
+    inputs:
+      component-id:
+        type: string
+        required: true
+      directory:
+        type: string
+        required: true
+      runtime:
+        type: string
+        default: 'uno-avr-1.8.6'
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
+      - name: Validate inputs
+        env:
+          DIRECTORY: ${{ inputs.directory }}
+          ID: ${{ inputs.component-id }}
+          RUNTIME: ${{ inputs.runtime }}
+        shell: bash
+        run: |
+          [[ "$ID" =~ ^[a-z][a-z0-9_]{0,39}$ && "$ID" != documentation ]]
+          case "$RUNTIME" in uno-avr-1.8.6) ;; *) exit 1 ;; esac
+          python3 - <<'PYCODE'
+          import os,pathlib,re,sys
+          raw=os.environ["DIRECTORY"]
+          if not re.fullmatch(r"[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*",raw):
+              sys.exit("Invalid path")
+          if raw!="." and any(p in (".","..") for p in raw.split("/")):
+              sys.exit("Invalid path")
+          root=pathlib.Path.cwd().resolve()
+          path=root
+          for part in raw.split("/"):
+              path=path/part
+              if path.is_symlink(): sys.exit("Symlink directory")
+          if not path.is_dir() or not path.resolve().is_relative_to(root): sys.exit("Missing/unsafe directory")
+          PYCODE
+      - uses: arduino/setup-arduino-cli@81d310742121c928ea9c8bbd407b4217b432ae02 # v2.0.0
+        with:
+          version: '1.5.1'
+      - name: Compile sketch without flashing and run host tests
+        working-directory: ${{ inputs.directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          arduino-cli version
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr@1.8.6
+          arduino-cli compile --fqbn arduino:avr:uno --build-path "$RUNNER_TEMP/arduino-build" . | tee "$RUNNER_TEMP/arduino-compile.txt"
+          cmake -S host-tests -B "$RUNNER_TEMP/arduino-host" -DCMAKE_BUILD_TYPE=Debug
+          cmake --build "$RUNNER_TEMP/arduino-host" --parallel 2
+          ctest --test-dir "$RUNNER_TEMP/arduino-host" --no-tests=error --output-on-failure --output-junit "$RUNNER_TEMP/arduino-host.xml"
+          python3 - "$RUNNER_TEMP/arduino-host.xml" <<'PYCODE'
+          import sys,xml.etree.ElementTree as ET
+          tests=list(ET.parse(sys.argv[1]).getroot().iter("testcase"))
+          if not tests or any(t.find(tag) is not None for t in tests for tag in ("failure","error","skipped")):
+              sys.exit("Empty, failed or skipped host tests")
+          PYCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: arduino-${{ inputs.component-id }}-report
+          path: ${{ runner.temp }}/arduino-*.?*
+          if-no-files-found: warn
+          retention-days: 7

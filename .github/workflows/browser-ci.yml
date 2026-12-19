@@ -1,0 +1,106 @@
+name: Reusable browser-only JavaScript CI
+on:
+  workflow_call:
+    inputs:
+      component-id:
+        type: string
+        required: true
+      directory:
+        type: string
+        required: true
+      runtime:
+        type: string
+        default: '22'
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
+      - name: Validate inputs
+        env:
+          DIRECTORY: ${{ inputs.directory }}
+          ID: ${{ inputs.component-id }}
+          RUNTIME: ${{ inputs.runtime }}
+        shell: bash
+        run: |
+          [[ "$ID" =~ ^[a-z][a-z0-9_]{0,39}$ && "$ID" != documentation ]]
+          case "$RUNTIME" in 22|24) ;; *) exit 1 ;; esac
+          python3 - <<'PYCODE'
+          import os,pathlib,re,sys
+          raw=os.environ["DIRECTORY"]
+          if not re.fullmatch(r"[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*",raw):
+              sys.exit("Invalid path")
+          if raw!="." and any(p in (".","..") for p in raw.split("/")):
+              sys.exit("Invalid path")
+          root=pathlib.Path.cwd().resolve()
+          path=root
+          for part in raw.split("/"):
+              path=path/part
+              if path.is_symlink(): sys.exit("Symlink directory")
+          if not path.is_dir() or not path.resolve().is_relative_to(root): sys.exit("Missing/unsafe directory")
+          PYCODE
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ inputs.runtime }}
+      - name: Syntax and isolated browser tests
+        working-directory: ${{ inputs.directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f package-lock.json
+          npm ci --ignore-scripts
+          npm run lint
+          mapfile -d '' scripts < <(find . -path './node_modules' -prune -o -type f \( -name '*.js' -o -name '*.mjs' \) -print0)
+          (("${#scripts[@]}" > 0))
+          for script in "${scripts[@]}"; do node --check "$script"; done
+          test -f tests/index.html
+          google-chrome --version
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/browser-server.txt" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8765/tests/index.html >/dev/null && break; sleep 1; done
+          curl --fail --silent http://127.0.0.1:8765/tests/index.html >/dev/null
+          timeout 45s google-chrome --headless --disable-background-networking --no-first-run --no-default-browser-check --user-data-dir="$RUNNER_TEMP/browser-profile" --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/tests/index.html > "$RUNNER_TEMP/browser-report.html"
+          python3 - "$RUNNER_TEMP/browser-report.html" <<'PYCODE'
+          import json,sys,pathlib
+          from html.parser import HTMLParser
+          class TestReport(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.reports=[]; self.inside=False
+              def handle_starttag(self,tag,attrs):
+                  if tag=="pre" and dict(attrs).get("id")=="standards-test-report":
+                      if self.inside: raise ValueError("Nested report")
+                      self.reports.append(""); self.inside=True
+              def handle_endtag(self,tag):
+                  if tag=="pre" and self.inside: self.inside=False
+              def handle_data(self,data):
+                  if self.inside: self.reports[-1]+=data
+          def unique(pairs):
+              result={}
+              for k,v in pairs:
+                  if k in result: raise ValueError("Duplicate JSON key")
+                  result[k]=v
+              return result
+          parser=TestReport()
+          parser.feed(pathlib.Path(sys.argv[1]).read_text())
+          if parser.inside or len(parser.reports)!=1: sys.exit("Missing or duplicate browser test report")
+          report=json.loads(parser.reports[0],object_pairs_hook=unique)
+          if not isinstance(report,list) or not report: sys.exit("No browser tests")
+          names=set()
+          for row in report:
+              if not isinstance(row,dict) or set(row)!={"name","status"} or not isinstance(row["name"],str) or not row["name"].strip() or row["name"] in names or row["status"]!="passed":
+                  sys.exit("Invalid, failed or skipped browser test")
+              names.add(row["name"])
+          PYCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: browser-${{ inputs.component-id }}-report
+          path: ${{ runner.temp }}/browser-report.html
+          if-no-files-found: warn
+          retention-days: 7

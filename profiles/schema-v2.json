@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "components",
+    "paths",
+    "exceptions"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agents",
+        "architecture",
+        "adr",
+        "admin",
+        "user",
+        "test_report"
+      ],
+      "properties": {
+        "agents": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "adr": {
+          "type": "string"
+        },
+        "admin": {
+          "type": "string"
+        },
+        "user": {
+          "type": "string"
+        },
+        "test_report": {
+          "type": "string"
+        }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check",
+          "reason",
+          "owner",
+          "expires"
+        ],
+        "properties": {
+          "check": {
+            "enum": [
+              "agents",
+              "architecture",
+              "adr",
+              "admin",
+              "user",
+              "test_report"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expires": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "stack",
+          "runtime",
+          "runner",
+          "directory",
+          "test_mode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+            "not": {
+              "const": "documentation"
+            }
+          },
+          "stack": {
+            "enum": [
+              "bash",
+              "javascript-node",
+              "c-cmake",
+              "dotnet",
+              "arduino",
+              "python",
+              "java-maven",
+              "javascript-browser",
+              "typescript-node"
+            ]
+          },
+          "runtime": {
+            "type": "string"
+          },
+          "runner": {
+            "enum": [
+              "ubuntu-latest",
+              "windows-latest"
+            ]
+          },
+          "directory": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+(/[a-zA-Z0-9_.-]+)*$"
+          },
+          "test_mode": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "bash"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "5"
+                  ]
+                },
+                "test_mode": {
+                  "const": "bats"
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "javascript-node"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "22",
+                    "24"
+                  ]
+                },
+                "test_mode": {
+                  "const": "node-test"
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "c-cmake"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "3",
+                    "4"
+                  ]
+                },
+                "test_mode": {
+                  "const": "ctest"
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "dotnet"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "const": "8.0"
+                },
+                "runner": {
+                  "enum": [
+                    "ubuntu-latest",
+                    "windows-latest"
+                  ]
+                },
+                "test_mode": {
+                  "const": "trx"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "arduino"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "const": "uno-avr-1.8.6"
+                },
+                "runner": {
+                  "enum": [
+                    "ubuntu-latest"
+                  ]
+                },
+                "test_mode": {
+                  "const": "compile-host-ctest"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "python"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "3.11",
+                    "3.12",
+                    "3.13"
+                  ]
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                },
+                "test_mode": {
+                  "const": "unittest"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "java-maven"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "17",
+                    "21",
+                    "25"
+                  ]
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                },
+                "test_mode": {
+                  "const": "surefire"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "javascript-browser"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "22",
+                    "24"
+                  ]
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                },
+                "test_mode": {
+                  "const": "chrome-dom"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stack": {
+                  "const": "typescript-node"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime": {
+                  "enum": [
+                    "22",
+                    "24"
+                  ]
+                },
+                "runner": {
+                  "const": "ubuntu-latest"
+                },
+                "test_mode": {
+                  "const": "typescript-compiled-test"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

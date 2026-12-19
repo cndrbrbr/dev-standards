@@ -1,0 +1,54 @@
+name: Polyglot Quality Gate
+on:
+  workflow_call:
+    inputs:
+      policy-sha:
+        required: true
+        type: string
+      profile:
+        required: true
+        type: string
+      # Pass toJSON(needs) itself, not hand-written success values.
+      needs-json:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  quality:
+    name: quality-gate-v2
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: always()
+    steps:
+      - name: Validate immutable policy reference
+        env:
+          POLICY_SHA: ${{ inputs.policy-sha }}
+        run: '[[ "$POLICY_SHA" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          repository: cndrbrbr/dev-standards
+          ref: ${{ inputs.policy-sha }}
+          path: policy
+          persist-credentials: false
+      - name: Require exact component and documentation outcomes
+        env:
+          NEEDS_JSON: ${{ inputs.needs-json }}
+          PROFILE: ${{ inputs.profile }}
+          POLICY_SHA: ${{ inputs.policy-sha }}
+        run: |
+          python3 - <<'PYCODE'
+          import os,sys,json,subprocess
+          sys.path.insert(0,"policy/scripts")
+          from polyglot import load_json
+          jobs=load_json(os.environ["NEEDS_JSON"])
+          if not isinstance(jobs,dict) or any(not isinstance(v,dict) or not isinstance(v.get("result"),str) for v in jobs.values()):
+              sys.exit("Invalid needs context")
+          docs=jobs.pop("documentation",{}).get("result","missing")
+          results={k:v["result"] for k,v in jobs.items()}
+          sys.exit(subprocess.call([sys.executable,"policy/scripts/check-standards.py","--root","project","--profile",os.environ["PROFILE"],"--results",json.dumps(results),"--documentation-result",docs,"--project-sha",os.environ["GITHUB_SHA"],"--policy-sha",os.environ["POLICY_SHA"]]))
+          PYCODE

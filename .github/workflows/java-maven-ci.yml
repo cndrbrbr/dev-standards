@@ -8,6 +8,9 @@ on:
       maven-profile:
         type: string
         default: ''
+      component-id:
+        type: string
+        default: ''
       project-directory:
         type: string
         default: '.'
@@ -26,13 +29,24 @@ jobs:
           RUNTIME: ${{ inputs.java-version }}
           PROFILE: ${{ inputs.maven-profile }}
           ROOT: ${{ inputs.project-directory }}
+          ID: ${{ inputs.component-id }}
         run: |
           case "$RUNTIME" in 17|21|25) ;; *) exit 1 ;; esac
           [[ "$PROFILE" =~ ^[A-Za-z0-9_-]*$ ]]
+          [[ -z "$ID" || ( "$ID" =~ ^[a-z][a-z0-9_]{0,39}$ && "$ID" != documentation ) ]]
           python3 - <<'PY'
-          import os, pathlib
-          root = pathlib.Path.cwd().resolve()
-          path = (root / os.environ["ROOT"]).resolve()
+          import os,pathlib,re,sys
+          root=pathlib.Path.cwd().resolve()
+          raw=os.environ["ROOT"]
+          if not re.fullmatch(r"[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*",raw):
+              sys.exit("Invalid path")
+          if raw!="." and any(p in (".","..") for p in raw.split("/")):
+              sys.exit("Invalid path")
+          path=root
+          for part in raw.split("/"):
+              path=path/part
+              if path.is_symlink(): sys.exit("Symlink directory")
+          path=path.resolve()
           if not path.is_relative_to(root) or not (path / "pom.xml").is_file():
               raise SystemExit("Invalid Maven project directory")
           PY
@@ -49,20 +63,21 @@ jobs:
           cd -- "$ROOT"
           args=()
           if [[ -n "$PROFILE" ]]; then args+=("-P$PROFILE"); fi
-          mvn -B verify -DfailIfNoTests=true "${args[@]}"
+          mvn -B clean verify -DfailIfNoTests=true "${args[@]}"
           python3 - <<'PY'
           import pathlib, xml.etree.ElementTree as ET
           files=list(pathlib.Path(".").glob("**/target/surefire-reports/TEST-*.xml"))
           totals=[ET.parse(f).getroot().attrib for f in files]
           n=sum(int(x.get("tests",0)) for x in totals)
           skipped=sum(int(x.get("skipped",0)) for x in totals)
-          if n == 0 or skipped: raise SystemExit("Missing or skipped mandatory tests")
+          failed=sum(int(x.get("failures",0))+int(x.get("errors",0)) for x in totals)
+          if n == 0 or skipped or failed: raise SystemExit("Missing or skipped mandatory tests")
           print(f"Maven tests: {n}; skipped: {skipped}")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: maven-test-report
-          path: '**/target/surefire-reports/TEST-*.xml'
+          name: ${{ inputs.component-id != '' && format('maven-{0}-test-report', inputs.component-id) || 'maven-test-report' }}
+          path: ${{ inputs.project-directory }}/**/target/surefire-reports/TEST-*.xml
           if-no-files-found: warn
           retention-days: 7

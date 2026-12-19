@@ -83,6 +83,20 @@ def validate(root, profile, today):
             checks[k]="passed"
     return errors,warnings,checks
 
+def validate_any(root, profile, today):
+    if isinstance(profile, dict) and profile.get("version") == 2:
+        from polyglot import expected_ids
+        try:
+            expected_ids(root, profile)
+        except ValueError as exc:
+            return [str(exc)], [], {}
+        # Reuse unchanged v1 policy for the common documentation fields.
+        legacy = {"version":1,"stack":"python","runtime":"3.12","build_profile":"",
+                  "required_checks":["build","documentation"],"paths":profile["paths"],
+                  "exceptions":profile["exceptions"]}
+        return validate(root, legacy, today)
+    return validate(root, profile, today)
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--root",type=Path,default=Path("."))
@@ -90,13 +104,18 @@ def main():
     parser.add_argument("--output",type=Path)
     parser.add_argument("--project-sha",default="local")
     parser.add_argument("--policy-sha",default="local")
+    parser.add_argument("--results", help="JSON object of exact needs results (v2 only)")
+    parser.add_argument("--documentation-result")
     args=parser.parse_args()
+    from polyglot import load_json, expected_ids, require_results
     try:
-        profile=json.loads(confined(args.root.resolve(),args.profile).read_text(encoding="utf-8"))
-        errors,warnings,checks=validate(args.root.resolve(),profile,date.today())
+        profile=load_json(confined(args.root.resolve(),args.profile).read_text(encoding="utf-8"))
+        errors,warnings,checks=validate_any(args.root.resolve(),profile,date.today())
+        if args.results is not None:
+            require_results(expected_ids(args.root.resolve(),profile),load_json(args.results),args.documentation_result)
     except (ValueError,OSError,UnicodeError):
         errors,warnings,checks=["unable to load valid profile"],[],{}
-    report={"project_sha":args.project_sha,"policy_sha":args.policy_sha,"passed":not errors,"errors":errors,"warnings":warnings,"checks":checks,"scope":"structural documentation only; not human approval or functional tests"}
+    report={"project_sha":args.project_sha,"policy_sha":args.policy_sha,"passed":not errors,"errors":errors,"warnings":warnings,"checks":checks,"scope":"structural policy and, if supplied, caller job results; not human approval or independent functional test evidence"}
     data=json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)
     print(data)
     if args.output: args.output.write_text(data+"\n",encoding="utf-8")

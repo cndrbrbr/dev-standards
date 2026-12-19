@@ -1,0 +1,1 @@
+export default [{files: ["**/*.js", "**/*.mjs"], languageOptions: {ecmaVersion: "latest", sourceType: "module", globals: {document: "readonly"}}, rules: {"no-undef": "error", "no-unused-vars": "error", "no-debugger": "error", "no-eval": "error"}}];
