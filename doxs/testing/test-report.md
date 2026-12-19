@@ -42,3 +42,8 @@
 - Lokal: `python -m unittest discover -s tests -v`: 33 Tests erfolgreich, keine Fehler/Skips. Enthält acht Gate-2-Tests inklusive menschlicher Reviewer = letzter Pusher, fehlendem optionalem Pusher und Negativfällen bei ungültiger Autorisierung.
 - V1-/V2-Dokumentationschecker jeweils sechs Prüfungen erfolgreich (self.json und polyglot-example.json), keine Warnungen. Ein anfänglicher lokaler Report-Datei-Ausgabepfad /tmp war nicht vorhanden; Prüfung ohne Output-Datei erfolgreich wiederholt.
 - GitHub CI für den neuen Implementierungs-Head noch ausstehend; Nachweis wird im PR verlinkt. Kein Live-KI-Merge, keine Rechte- oder Ruleset-Änderung, keine Projektintegration. Menschliche Gate-2-Review auf finalem Head noch erforderlich.
+
+## ADR-009 – Minecraft-Ausnahme, PR #7
+- Lokal: `python -m unittest discover -s tests -v`: 39 Tests erfolgreich, 0 Fehler, 0 Skips. Sechs zusätzliche Tests decken M09a–d mit mehreren positiven und negativen Subfällen ab; Standardregression, Checkursprung als vertrauenswürdige Eingabe und Register-/Template-Konsistenz geprüft. Das Modell verlangt expliziten Schutzstatus und separat verifizierten Kontext; es erhebt keine Live-Evidenz und führt keine Merges aus.
+- `python scripts/check-standards.py --profile profiles/self.json` und `--profile profiles/polyglot-example.json`: jeweils sechs Strukturprüfungen erfolgreich, keine Fehler/Warnungen.
+- GitHub Self-CI: auf Implementierungs-Head noch nicht verifiziert; vollständiger Runnernachweis wird im PR dokumentiert. Keine Wiederholung aller sprachspezifischen Builds lokal; keine Live-Merges, kein Rollout, keine Änderung bestehender GitHub-Regeln. Abschließende menschliche Review und menschlicher Merge nach bisheriger Policy erforderlich.

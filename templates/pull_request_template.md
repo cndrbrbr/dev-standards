@@ -11,7 +11,8 @@
 - [ ] Abweichungen / Ausnahmen dokumentiert
 ## Gate 2
 - [ ] Unabhängige menschliche GitHub-APPROVED-Review auf aktuellem Head; Reviewer berechtigt, nicht PR-Autor; darf letzter Pusher sein; tatsächliche menschliche Freigabe verifiziert (Review-URL und SHA)
-- [ ] Pflichtchecks aus aktiven Regeln erfolgreich; Diskussionen gelöst, PR aktuell, mergebar und kein Draft
+- [ ] Vollständige Pflichtchecks aus akzeptierter Policy und bestehenden Regeln erfolgreich; Diskussionen gelöst, PR aktuell, mergebar und kein Draft
+- [ ] Aktive Schutzregeln verifiziert; nur bei akzeptierter ADR-009-Ausnahme: exakte Registrierung, tatsächlicher Regelzustand und Einhaltung aller bestehenden Regeln unabhängig verifiziert und dokumentiert
 - [ ] Kein Bypass, keine Selbstfreigabe; bei Änderung/unklarem Nachweis stoppen
 - [ ] Nach Annahme der Merge-Policy: Mensch oder KI mit bestehender Identität und expected_head_sha; Merge-SHA/Akteur dokumentiert
 - [ ] Bei erstmaliger Annahme dieser Policy: menschlicher Merge nach bisherigem Standard

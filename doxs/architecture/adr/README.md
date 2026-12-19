@@ -53,3 +53,29 @@ ADR-001 bis ADR-003: Implementierungsentwurf freigegeben für Schritte 1–5; en
 **Alternativen:** Dritte Person erzwingen (zu unflexibel); Pflichtreviews abschaffen (abgelehnt).
 **Begründung:** Zwei Entwickler können den Prozess abschließen; menschliche Entscheidungsverantwortung bleibt erhalten.
 **Konsequenzen:** Reviewer kann eigene Nachträge an einem fremden PR freigeben. Kontoidentität allein belegt Menschlichkeit nicht; bei unklarer Evidenz kein KI-Merge. Keine weiteren Rechte- oder Ruleset-Änderungen. [Entwurf und Abnahme](../../proposals/two-developer-review-policy.md).
+
+## ADR-009 – Minecraft-Ausnahme vom technischen Merge-Schutz
+**Status:** Implementierungskandidat, Gate 1 von der Eigentümerin für PR #7 und Entwurfs-SHA 9ac3cff83ba290eb552c2632ab6109ef37ba9a78 freigegeben; Annahme erst durch menschlichen Merge nach bisheriger Policy.
+**Kontext:** Minecraft-Projekte sollen ohne verpflichtende GitHub-Merge-Sperre betrieben werden, ohne CI oder menschliche KI-Merge-Freigabe abzuschaffen.
+**Entscheidung:** Ausschließlich die Pflicht zu aktivem technischem Schutz wird für die unten explizit registrierten Repositories aufgehoben; Gate 1, unabhängige menschliche Fremdfreigabe des finalen SHA, grüne Policy-Sollchecks (auch ohne GitHub-Enforcement), vorhandene Regeln ohne Bypass, aktuelle mergeable PRs und Audit bleiben Pflicht. Alle anderen Repositories einschließlich dev-standards behalten aktiven Schutz. Erst nach menschlicher Annahme und lokaler Adoption auf dem Zielbranch wirksam. Vor jedem KI-Merge die tatsächlichen Regeln und ihre Einhaltung sowie Prüfung der vollständigen Soll-Checkliste aus akzeptierter Policy und bestehenden Regeln unabhängig verifizieren. Kein Regelabbau in diesem PR.
+**Alternativen:** Überall verpflichtender Schutz (abgelehnt); rein manuelle Merge-Ausführung.
+**Begründung:** Weniger administrativer Aufwand bei Minecraft-Projekten, menschliche Entscheidung bleibt verbindlich.
+**Konsequenzen:** Ohne technische Sperre kann ein Mensch mit Schreibrechten unter Umständen trotz roter Checks oder fehlender Review mergen; Race Conditions sind nicht vollständig vermeidbar. Keine automatische Autorisierung durch das Modell; bei unklarer Evidenz kein KI-Merge. Eigentümerin bestätigt das Register; bei Zweckänderung überprüfen. Neue Namen nur nach Eigentümerfreigabe und dokumentierter Zweckprüfung; keine automatische Klassifizierung. Siehe [Entwurf](../../proposals/minecraft-merge-protection-exception.md).
+
+### ADR-009 – Ausnahmeregister (exakte Repository-Namen)
+- `cndrbrbr/minecraftDash`
+- `cndrbrbr/minecraftUtils`
+- `cndrbrbr/minecraftHostingServer`
+- `cndrbrbr/javascriptMinecraftWorkshopServer`
+- `cndrbrbr/cubbermine`
+- `cndrbrbr/mineback`
+- `cndrbrbr/webscriptcraft`
+- `cndrbrbr/StudendcontrolsServer`
+- `cndrbrbr/buildcontest`
+- `cndrbrbr/geomaptools`
+- `cndrbrbr/script4kids`
+- `cndrbrbr/cavecompass`
+- `cndrbrbr/BlockWatch`
+- `cndrbrbr/bedwars`
+- `cndrbrbr/vapvp`
+- `cndrbrbr/WorldMystery`

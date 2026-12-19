@@ -1,6 +1,6 @@
 # ADR-009 (Proposed) – Minecraft-Ausnahme vom technischen Merge-Schutz
 
-Status: Entwurf für Gate 1; keine wirksame Policy-Änderung. Datum: 2026-12-19.
+Status: Gate 1 freigegeben, Implementierungskandidat; wirksam erst nach menschlicher Annahme. Datum: 2026-12-19.
 
 ## Kontext und Ziel
 Die Eigentümerin möchte Minecraft-Projekte ohne verpflichtenden technischen Merge-Schutz betreiben. GitHub Actions sollen weiterhin Qualitätsnachweise liefern. Die menschliche Entscheidung über einen KI-Merge bleibt verbindlich. Ergänzt ADR-002, ADR-003, ADR-007 und ADR-008 ausschließlich hinsichtlich der technischen Durchsetzung. [Ist-Architektur](../architecture/arc42/README.md), [ADRs](../architecture/adr/README.md).
@@ -38,4 +38,4 @@ Zwei Vertrauenspfade: Standard verlangt verifizierte aktive Regeln; registrierte
 - Menschliche Abschlussreview des finalen Heads und menschlicher Merge nach bisheriger Policy erforderlich.
 
 ## Gate 1
-Ausstehend: explizite Genehmigung des PR, Entwurfs-SHA, Registerumfangs und Risikos durch die Eigentümerin.
+Gate 1: Eigentümerin bestätigte im Chat PR #7 und ADR-009 samt Entwurfsumfang auf Commit 9ac3cff83ba290eb552c2632ab6109ef37ba9a78. Gate 2 bleibt ausstehend; dieser PR muss durch einen Menschen gemergt werden.
