@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.21)
+project(standards_fixture C)
+enable_testing()
+add_executable(increment_test increment_test.c)
+target_compile_options(increment_test PRIVATE -Wall -Wextra -Werror)
+add_test(NAME increment COMMAND increment_test)

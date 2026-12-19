@@ -11,3 +11,6 @@ Generische, wiederverwendbare CI-Standards für Python und Maven mit formalem Do
 - [Testbericht](doxs/testing/test-report.md)
 
 Lokal (Python 3.12): `python -m unittest discover -s tests -v` und `python scripts/check-standards.py --root . --profile profiles/self.json`.
+
+## Polyglot v2 (in Arbeit)
+[Entwurf und Zwischenstand](doxs/proposals/polyglot-ci-v2.md) für Mehrkomponentenprofile und Sprachadapter. Keine produktive Freigabe; v1 bleibt verwendbar.

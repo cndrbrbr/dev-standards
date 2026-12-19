@@ -21,3 +21,15 @@ Entwickler, Repository-Verantwortliche und KI-Agenten verwenden gemeinsame CI-St
 
 ## Fehler und Einschränkungen
 Check-Status ist keine menschliche Freigabe. Inhaltliche Dokumentqualität und Architekturkonformität bedürfen der Review. Nicht alle Projekte sind mit unittest/Maven kompatibel; eigene Profile und fachlich geeignete Build-/Testbefehle müssen beim Pilot geprüft werden. Keine automatische Einrichtung von Branch-Schutz, keine private Audit-Übersicht, kein Release oder Deployment. Ein Angreifer mit Schreibrechten am Caller kann die lokale Policy umgehen, wenn diese nicht separat geschützt ist.
+
+## Polyglot v2 – Inkrement 1
+Mehrere deklarierte Komponenten mit eindeutiger ID und sicherem relativem Arbeitsverzeichnis. Bash erfordert .sh-Dateien und Bats-Tests; Node erfordert package-lock.json, lint/build-Skripte und Node-Test-Runner-Tests; CMake erfordert registrierte CTest-Fälle. Nulltests, Skips und fehlende Ergebnisse sind Fehler. V2 ist noch kein vollständiges Release; Python/Java weiter über v1, .NET, Browser und Arduino folgen. Siehe [Plan](../../proposals/polyglot-ci-v2.md).
+
+### Inkrement 2
+C#/.NET 8 mit synthetischen xUnit-Tests, TRX-Auswertung und Linux-/Windows-Testjobs; Arduino Uno: Sketch kompilieren und reine Logik auf dem Host mit CTest testen, kein Flashen. Das Uno-Board ist nur eine generische Fixture, keine Festlegung für deine Projekte. Bis Runnernachweise vorliegen kein produktiver Einsatz.
+
+### Inkrement 3
+Python und Java/Maven lassen sich nun im selben v2-Profil neben .NET, Bash, Node, Arduino und C deklarieren. Browser-only JavaScript wird mit einem lokal gestarteten Testserver, einem echten Headless-Browser und einem maschinenlesbaren, nichtleeren Testreport geprüft. Nicht mit einem vollständigen projektbezogenen Lint-/TypeScript-Build verwechseln. Keine produktive Integration vor Runnernachweisen.
+
+### Abschlussinkrement
+Node/npm, Browser-JavaScript und TypeScript verlangen einen echten lint-Befehl und ein Lockfile. TypeScript wird gebaut; nur kompilierte Testdateien werden getestet. Fehlende, leere, fehlgeschlagene oder übersprungene Testfälle sperren die komponentenübergreifende Freigabe. Der Self-CI-Negativtestjob überprüft mit synthetischen Testkopien, dass echte Adapterfehler nicht durchrutschen. Keine Projektmigration ohne eigenen genehmigten Rollout.

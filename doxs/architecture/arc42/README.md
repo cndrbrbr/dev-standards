@@ -116,3 +116,18 @@ CI: Continuous Integration. CD: Continuous Delivery/Deployment. ADR: Architectur
 
 ## Implementierungsstand auf PR-Branch
 Vorlagen, Profilschema, Checker, Python-/Maven-CI, Dokumentationsworkflow, aggregierter Gate und eigene CI wurden implementiert. Die Pilotprofile, tatsächliche Merge-Sperre, Gate-1-Automatisierung und privater Audit sind nicht eingerichtet. Der Checker prüft formale Struktur und einfache relative Links; Caller-Konfiguration und Policy-Pins bleiben Review-Aufgabe. Die [Testnachweise](../../testing/test-report.md) dokumentieren lokale und ausstehende Prüfungen.
+
+## Vorgeschlagene Erweiterung: Polyglot CI v2
+Stand 19.12.2026: Die v1-Implementierung wurde auf main gemergt (3614cfa); der Standardbranch besitzt ein aktives Ruleset. [Polyglot CI v2](../../proposals/polyglot-ci-v2.md) ist ein nicht freigegebener Entwurf für sprachspezifische Adapter und mehrere Komponenten pro Repository. Ergänzt arc42 Kapitel 2, 4–8, 10–11 ohne vorhandene ADRs zu ersetzen. Bestehende v1-Pins und Gate-Checknamen bleiben kompatibel; geplante neue Workflows sind nicht verfügbar. Freigabe und Implementierung folgen erst nach Prüfung des Entwurfs.
+
+### Zwischenstand Polyglot v2
+Gate 1 für den Entwurf von PR #3 wurde erteilt. Inkrement 1 implementiert getrennte Bash/Node/CMake-Adapter, v2-Profilschema, strikte Ergebnismengenprüfung und Aggregation unter Beibehaltung von quality-gate-v1. Der oben beschriebene ursprüngliche Entwurfsstatus ist historisch. Weitere Stacks, Runner-Negativtests und Rollout bleiben ausstehend; siehe [Entwurf und Zwischenstand](../../proposals/polyglot-ci-v2.md).
+
+### Inkrement 2
+Erweitert v2 mit .NET SDK 8.0 für Ubuntu/Windows und Arduino-CLI 1.5.1 / AVR-Core 1.8.6 für die synthetische Uno-Fixture. Embedded-Compile und Host-CTest sind Pflicht; Hardware-Upload ist nicht Teil der CI. Die CMake-3-Toolchain wird explizit aus dem Ubuntu-Systempaket gewählt, da der Runner standardmäßig CMake 4.5.1 anbietet. Weitere Adapter und Runnernachweise bleiben offen.
+
+### Inkrement 3
+V2 umfasst jetzt auch die existierenden Python-unittest und Java-Maven-Adapter mit optionalen komponentenspezifischen Inputs und Artefakten sowie browser-only JavaScript (lokaler HTTP-Testserver und Chrome Headless DOM-Nachweis). CMake-Release-Linie 4 ist für den Self-Test explizit gewählt; 3.x bleibt mit Versionsprüfung erlaubt, auf inkompatiblem Runner schlägt der Check weiterhin fehl. Node-Browser-Syntax ist kein Ersatz für vollständiges Linting; TypeScript-/Lint-Profil und vollständige Runner-Negativ-Fixtures bleiben offen. Kein Rollout.
+
+### Abschlussinkrement
+V2 ergänzt TypeScript kompiliert über tsc und Node-Test-Runner sowie ESLint mit verpflichtendem npm-Lockfile für Node/Browser/TypeScript. Der neue Self-CI-Negativtestjob übt tatsächliche Adapter-Shellschritte in isolierten temporären Kopien aus. Er prüft positive Kontrolle und erwartete absichtliche Fehler, keinen beliebigen Infrastrukturfehler; der stabile v1-Gate verlangt diese Nachweise zusätzlich. Externes Rollout, echte Hardware und projektspezifische UI-Tests bleiben separat. Siehe [ADR-006 und Entwurf](../../proposals/polyglot-ci-v2.md).
