@@ -28,3 +28,11 @@ Abschlussinkrement: P1/P5 – TS- und ESLint-Fixtures, tests/integration/run_neg
 | M08a | tests/unit/test_merge_evidence.py – test_human_reviewer_may_be_last_pusher |
 | M08b | test_last_pusher_still_requires_human_current_approval, test_review_and_identity, übrige Negativtests |
 | M08c | test_template_consistent, Dokumentationscheck, tatsächliche Actions-Nachweise und menschliches Gate 2 im PR #6 |
+
+| ADR-009 | Nachweis |
+|---|---|
+| M09a | test_unprotected_standard_or_untrusted_exception_denied, test_exception_context_fail_closed |
+| M09b | test_registered_exception, test_exception_combines_policy_and_rule_checks |
+| M09c | test_exception_context_fail_closed, test_exception_keeps_all_gate2_checks |
+| M09d | test_register_and_templates_match, bisherige Standard-Regressionsfälle |
+| M09e | lokale Regression, Dokumentationschecker, GitHub Self-CI auf finalem Implementierungs-Head; siehe Testbericht und PR #7 |
