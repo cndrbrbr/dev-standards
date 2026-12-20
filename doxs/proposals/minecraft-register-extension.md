@@ -1,6 +1,6 @@
 # ADR-009 – Erweiterung des Minecraft-Ausnahmeregisters (Entwurf)
-Datum: 2026-12-20. STATUS: AWAITING DEVELOPER APPROVAL (Gate 1).
-Die Eigentümerin hat ausschließlich die Vorbereitung dieses Draft-PR für sieben Ergänzungen genehmigt; keine Implementierung, kein Merge und keine Änderungen an Schutzregeln oder Repository-Einstellungen.
+Datum: 2026-12-20. STATUS: Gate 1 erteilt; Implementierungskandidat, Gate 2 ausstehend.
+Die Eigentümerin genehmigte zunächst die Draft-Vorbereitung und am 20.12.2026 ausdrücklich Gate 1 für den zentralen Umfang in PR #8 auf Entwurfs-SHA 72a12c5338a831dafa3f2310ec379448d7321dff. Keine lokale Adoption, keine Änderungen an Schutzregeln oder Repository-Einstellungen, kein Merge ohne Gate 2.
 
 ## Ausgangslage und Entscheidungsvorschlag
 [PR #7](https://github.com/cndrbrbr/dev-standards/pull/7) wurde am 19.12.2026 gemergt (205413b2e01451615561cb204611b03a2769266a). [ADR-009](../architecture/adr/README.md) und scripts/merge-evidence.py enthalten 16 identische Einträge. Sieben weitere Projekte sind fachlich belegt:
@@ -38,7 +38,7 @@ M09a–e erhalten. Für alle sieben neuen Namen positive Evidenz und Negativfäl
 - python scripts/check-standards.py --profile profiles/self.json
 - python scripts/check-standards.py --profile profiles/polyglot-example.json
 - Vollständige GitHub Self-CI auf finalem Implementierungs-Head; tatsächlich ausgeführte, fehlgeschlagene, übersprungene und nicht ausgeführte Tests dokumentieren.
-Aktuell keine Implementierungstests ausgeführt. Historische PR-7-Ergebnisse sind keine Nachweise für diesen Entwurf.
+Testnachweise werden im Testbericht und PR dokumentiert; bis zur Verifikation keine Freigabebehauptung. Historische PR-7-Ergebnisse sind keine Nachweise für diesen Entwurf.
 
 ## Freigaben
-Gate 1 ausstehend: explizite menschliche Freigabe mit PR-Nummer, Entwurfs-Commit-SHA und diesem Umfang; wesentliche Abweichungen erneut freigeben. Gate 2 ausstehend: unabhängige autorisierte menschliche APPROVED-Review auf finalem Head und sämtliche bisher geltenden Prüfungen. Dieser Policy-Adoptions-PR wird ausschließlich durch einen Menschen nach bisher wirksamer Policy gemergt.
+Gate 1 erteilt im Chat für cndrbrbr/dev-standards#8, Entwurfs-SHA 72a12c5338a831dafa3f2310ec379448d7321dff, zentralen Implementierungsumfang mit sieben Ergänzungen, Tests und Dokumentation; wesentliche Abweichungen erneut freigeben. Gate 2 ausstehend: unabhängige autorisierte menschliche APPROVED-Review auf finalem Head und sämtliche bisher geltenden Prüfungen. Dieser Policy-Adoptions-PR wird ausschließlich durch einen Menschen nach bisher wirksamer Policy gemergt.
