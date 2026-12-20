@@ -36,3 +36,9 @@ Abschlussinkrement: P1/P5 – TS- und ESLint-Fixtures, tests/integration/run_neg
 | M09c | test_exception_context_fail_closed, test_exception_keeps_all_gate2_checks |
 | M09d | test_register_and_templates_match, bisherige Standard-Regressionsfälle |
 | M09e | lokale Regression, Dokumentationschecker, GitHub Self-CI auf finalem Implementierungs-Head; siehe Testbericht und PR #7 |
+
+| PR #8 | Nachweis |
+|---|---|
+| M09a–c | test_new_minecraft_exceptions; test_unprotected_standard_or_untrusted_exception_denied; test_exception_context_fail_closed |
+| M09d | test_register_and_templates_match; geschützter Standardpfad in test_new_minecraft_exceptions |
+| M09e | Vollständige Regression, beide Dokumentationsprofile, Self-CI und menschliche Abschlussreview separat |
