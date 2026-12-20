@@ -81,7 +81,7 @@ class MergeEvidenceTest(unittest.TestCase):
     def test_unprotected_standard_or_untrusted_exception_denied(self):
         e,c=self.exception()
         for repo in ("cndrbrbr/dev-standards","other/minecraftDash",
-                     "cndrbrbr/fakeMinecraft","cndrbrbr/prometheus4spigot",
+                     "cndrbrbr/fakeMinecraft","cndrbrbr/CommandPulse",
                      "cndrbrbr/minecraftDash ",None):
             with self.subTest(repo=repo):
                 self.assertFalse(model.eligible(dict(e,repository=repo),
@@ -140,12 +140,46 @@ class MergeEvidenceTest(unittest.TestCase):
         for result in ("failure","skipped","pending","neutral","cancelled",None):
             self.assertFalse(model.eligible(dict(e,check_results={key:result}),trusted_exception=c))
 
+    def test_new_minecraft_exceptions(self):
+        for name in ("RoboFortress", "securitycam", "meckhub", "inigresso", "correctness", "theDocks", "prometheus4spigot"):
+            repo="cndrbrbr/"+name
+            e,c=self.exception()
+            e=dict(e,repository=repo)
+            c=dict(c,repository=repo)
+            with self.subTest(repo=repo):
+                self.assertTrue(model.eligible(e,trusted_exception=c))
+                self.assertFalse(model.eligible(e))
+                self.assertTrue(model.eligible(dict(e,protection_active=True)))
+            for bad in (dict(policy_accepted=False),dict(human_verified=False),
+                        dict(reviewer_authorized=False),dict(reviewer=e["author"]),
+                        dict(review_state="COMMENTED"),dict(review_sha="b"*40),
+                        dict(rules_verified=False),dict(protection_active=None),
+                        dict(no_bypass=False),dict(required_checks=[]),
+                        dict(check_results={}),dict(threads_resolved=False),
+                        dict(up_to_date=False),dict(mergeable=False),dict(draft=True)):
+                with self.subTest(repo=repo,bad=bad):
+                    self.assertFalse(model.eligible(dict(e,**bad),trusted_exception=c))
+            for bad in (dict(policy_accepted=False),dict(existing_rules_satisfied=False),
+                        dict(policy_checks=[]),dict(rule_checks=None),
+                        dict(rule_checks=["github-actions:extra / check"])):
+                with self.subTest(repo=repo,context=bad):
+                    self.assertFalse(model.eligible(e,trusted_exception=dict(c,**bad)))
+            for status in ("failure","skipped","pending","neutral","cancelled"):
+                with self.subTest(repo=repo,status=status):
+                    self.assertFalse(model.eligible(dict(e,check_results={
+                        e["required_checks"][0]:status}),trusted_exception=c))
+            for wrong in ("other/"+name,repo+" ",repo.lower()+"-unknown"):
+                with self.subTest(repo=repo,wrong=wrong):
+                    self.assertFalse(model.eligible(dict(e,repository=wrong),
+                                                    trusted_exception=dict(c,repository=wrong)))
+
     def test_register_and_templates_match(self):
         import re
         adr=(ROOT/"doxs/architecture/adr/README.md").read_text()
         register=adr.split("### ADR-009 – Ausnahmeregister",1)[1]
         entries=re.findall(r"^- `([^\n`]+)`$",register,re.M)
-        self.assertEqual(len(entries),16)
+        self.assertEqual(len(entries),23)
+        self.assertEqual(len(entries),len(set(entries)))
         self.assertEqual(set(entries),model.MINECRAFT_EXCEPTIONS)
         self.assertNotIn("cndrbrbr/dev-standards",model.MINECRAFT_EXCEPTIONS)
         for left,right in (("AGENTS.md","templates/AGENTS.md"),
