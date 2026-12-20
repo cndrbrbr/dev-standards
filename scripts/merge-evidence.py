@@ -30,6 +30,13 @@ MINECRAFT_EXCEPTIONS = frozenset((
     "cndrbrbr/bedwars",
     "cndrbrbr/vapvp",
     "cndrbrbr/WorldMystery",
+    "cndrbrbr/RoboFortress",
+    "cndrbrbr/securitycam",
+    "cndrbrbr/meckhub",
+    "cndrbrbr/inigresso",
+    "cndrbrbr/correctness",
+    "cndrbrbr/theDocks",
+    "cndrbrbr/prometheus4spigot",
 ))
 
 def _check_names(value, *, allow_empty=False):
