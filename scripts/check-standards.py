@@ -10,6 +10,9 @@ from urllib.parse import unquote, urlsplit
 KEYS = {"agents", "architecture", "adr", "admin", "user", "test_report"}
 RUNTIMES = {"python": {"3.11", "3.12", "3.13"}, "java-maven": {"17", "21", "25"}}
 FIELDS = {"version", "stack", "runtime", "build_profile", "paths", "required_checks", "exceptions"}
+# Keep in sync with java-maven-ci.yml and profiles/schema.json. No leading
+# hyphen: Maven reads "-P-name" as "deactivate profile name".
+BUILD_PROFILE = re.compile(r"([A-Za-z0-9_][A-Za-z0-9_.-]*)?")
 def confined(root, raw):
     if not isinstance(raw, str) or not raw or "\\" in raw or any(c in raw for c in "\r\n\x00"):
         raise ValueError("invalid path")
@@ -29,7 +32,7 @@ def validate(root, profile, today):
     if (type(profile["version"]) is not int or profile["version"] != 1
         or not isinstance(stack, str) or stack not in RUNTIMES
         or not isinstance(runtime, str) or runtime not in RUNTIMES.get(stack, set())
-        or not isinstance(build, str) or not re.fullmatch(r"[A-Za-z0-9_-]*", build)
+        or not isinstance(build, str) or not BUILD_PROFILE.fullmatch(build)
         or (stack == "python" and build != "")
         or profile["required_checks"] != ["build", "documentation"]):
         errors.append("invalid version, stack, runtime, build profile or required checks")
@@ -111,10 +114,21 @@ def main():
     try:
         profile=load_json(confined(args.root.resolve(),args.profile).read_text(encoding="utf-8"))
         errors,warnings,checks=validate_any(args.root.resolve(),profile,date.today())
-        if args.results is not None:
-            require_results(expected_ids(args.root.resolve(),profile),load_json(args.results),args.documentation_result)
+        expected=expected_ids(args.root.resolve(),profile) if args.results is not None else None
     except (ValueError,OSError,UnicodeError):
         errors,warnings,checks=["unable to load valid profile"],[],{}
+    else:
+        # Valid profile: report outcome problems as such, still fail closed.
+        if expected is not None:
+            try:
+                results=load_json(args.results)
+            except ValueError:
+                errors=[*errors,"invalid results JSON"]
+            else:
+                try:
+                    require_results(expected,results,args.documentation_result)
+                except ValueError as exc:
+                    errors=[*errors,str(exc)]
     report={"project_sha":args.project_sha,"policy_sha":args.policy_sha,"passed":not errors,"errors":errors,"warnings":warnings,"checks":checks,"scope":"structural policy and, if supplied, caller job results; not human approval or independent functional test evidence"}
     data=json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)
     print(data)

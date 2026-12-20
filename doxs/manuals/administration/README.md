@@ -65,3 +65,15 @@ Vor Rollout exakten Repository-Namen und Minecraft-Zweck gegen das eigentümerge
 
 ### Registererweiterung und lokale Adoption (PR #8)
 Der Kandidat erweitert das Register auf 23 exakte Namen. Vor lokaler Adoption menschlichen zentralen Merge und akzeptierte Revision prüfen; Ist-Policy, arc42, ADRs, Handbücher, PR-Templates, CI und tatsächliche Regeln lesend inventarisieren. RoboFortress zuerst, weitere registrierte Projekte nach Ist-Prüfung; bereits korrekte Adoption nicht wiederholen. Je Projekt gesonderten Draft mit Gate 1, Regression, vollständigen grünen Sollchecks und unabhängiger Gate-2-Review vorbereiten; menschlicher Adoptionsmerge nach bisheriger Policy. Akzeptierte zentrale Revision lokal dokumentieren. CI und vorhandene Regeln unverändert; keine Ausnahmeevidenz aus PR-Daten, fehlende Adoption sperrt KI-Merge ohne aktiven Schutz. Audit mit Review-URL, Head, Check-Ergebnissen, tatsächlichem Regelzustand, Actor und Merge-SHA. Kein lokaler Rollout in PR #8; administrative Änderungen nur nach gesonderter ausdrücklicher Freigabe. Hosting-, Backup- und Monitoring-Risiken gesondert beurteilen.
+
+## Maven-Profilnamen und Gate-Meldungen (PR #9, Kandidat)
+`maven-profile` (Workflow) und `build_profile` (V1-Profil): leer oder Buchstabe, Ziffer oder `_` am Anfang, danach zusätzlich `.` und `-`, zum Beispiel `mc-26.3`. Nicht erlaubt sind ein führender Bindestrich, mehrere Profile mit Komma und Sonderzeichen. Schreibweise gegen die `pom.xml` prüfen: Bei einem unbekannten Profil warnt Maven nur und baut die Standardvariante.
+
+| Meldung des Checkers | Bedeutung |
+|---|---|
+| `unable to load valid profile` | Profildatei fehlt, ist unlesbar oder ungültig |
+| `mandatory check not successful` | Profil gültig, aber mindestens ein Komponenten- oder Dokumentationsjob nicht erfolgreich; dessen Log prüfen |
+| `component result set differs from profile` | Job-IDs im Caller (`needs`) und Komponenten-IDs im Profil stimmen nicht überein |
+| `invalid results JSON` | `needs-json` ist kein gültiges `toJSON(needs)` |
+
+Jede Meldung sperrt das Gate. Projekte erhalten die Änderung erst nach menschlichem Merge und eigenem reviewten Pin-Update.

@@ -1,9 +1,15 @@
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 from datetime import date
 import tempfile
 import unittest
+ROOT=Path(__file__).resolve().parents[2]
+# Shared with tests/integration/test_gate.py, which checks the workflow regex.
+ALLOWED=("","mc-26.3","mc-26.4","release","a_b-1.0")
+DENIED=("-x",".x","!x","a,b","a b","a/b","$(id)","a;b","a\nb","mc-26.3\n")
 SPEC=importlib.util.spec_from_file_location("checker",Path(__file__).resolve().parents[2]/"scripts/check-standards.py")
 checker=importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(checker)
@@ -61,3 +67,38 @@ class CheckerTest(unittest.TestCase):
     def test_invalid_type(self):
         self.profile["stack"]=[]
         self.assertTrue(self.errors())
+    def test_build_profile_names(self):
+        self.profile.update(stack="java-maven",runtime="21")
+        for value in ALLOWED:
+            with self.subTest(allowed=value):
+                self.profile["build_profile"]=value
+                self.assertEqual(self.errors(),[])
+        for value in DENIED:
+            with self.subTest(denied=value):
+                self.profile["build_profile"]=value
+                self.assertTrue(self.errors())
+    def run_checker(self,profile_text,results,documentation="success"):
+        (self.root/"profile.json").write_text(profile_text)
+        run=subprocess.run([sys.executable,str(ROOT/"scripts/check-standards.py"),"--root",str(self.root),"--profile","profile.json",
+                            "--results",results,"--documentation-result",documentation],capture_output=True,text=True)
+        return run.returncode,json.loads(run.stdout)
+    def test_result_errors_are_not_reported_as_profile_errors(self):
+        component={"id":"maven_a","stack":"java-maven","runtime":"25","runner":"ubuntu-latest","directory":".","test_mode":"surefire"}
+        valid=json.dumps({"version":2,"components":[component],"paths":self.profile["paths"],"exceptions":[]})
+        good='{"maven_a":"success"}'
+        code,report=self.run_checker(valid,good)
+        self.assertEqual((code,report["passed"],report["errors"]),(0,True,[]))
+        unsuccessful="mandatory check not successful"
+        mismatch="component result set differs from profile"
+        for results,docs,message in [('{"maven_a":"failure"}',"success",unsuccessful),('{"maven_a":"skipped"}',"success",unsuccessful),
+                                     (good,"failure",unsuccessful),(good,"missing",unsuccessful),("{}","success",mismatch),
+                                     ('{"maven_a":"success","extra":"success"}',"success",mismatch),("[]","success",mismatch),
+                                     ("not json","success","invalid results JSON"),
+                                     ('{"maven_a":"failure","maven_a":"success"}',"success","invalid results JSON")]:
+            with self.subTest(results=results,docs=docs):
+                code,report=self.run_checker(valid,results,docs)
+                self.assertEqual((code,report["passed"],report["errors"]),(1,False,[message]))
+        for broken in ("not json",json.dumps(self.profile),json.dumps({"version":2})):
+            with self.subTest(profile=broken[:20]):
+                code,report=self.run_checker(broken,good)
+                self.assertEqual((code,report["passed"],report["errors"]),(1,False,["unable to load valid profile"]))

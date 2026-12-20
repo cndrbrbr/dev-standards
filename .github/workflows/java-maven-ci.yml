@@ -32,7 +32,7 @@ jobs:
           ID: ${{ inputs.component-id }}
         run: |
           case "$RUNTIME" in 17|21|25) ;; *) exit 1 ;; esac
-          [[ "$PROFILE" =~ ^[A-Za-z0-9_-]*$ ]]
+          [[ "$PROFILE" =~ ^([A-Za-z0-9_][A-Za-z0-9_.-]*)?$ ]]
           [[ -z "$ID" || ( "$ID" =~ ^[a-z][a-z0-9_]{0,39}$ && "$ID" != documentation ) ]]
           python3 - <<'PY'
           import os,pathlib,re,sys

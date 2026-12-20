@@ -6,7 +6,7 @@
     "version":{"const":1},
     "stack":{"enum":["python","java-maven"]},
     "runtime":{"enum":["3.11","3.12","3.13","17","21","25"]},
-    "build_profile":{"type":"string","pattern":"^[A-Za-z0-9_-]*$"},
+    "build_profile":{"type":"string","pattern":"^([A-Za-z0-9_][A-Za-z0-9_.-]*)?$"},
     "paths":{"type":"object","additionalProperties":false,"required":["agents","architecture","adr","admin","user","test_report"],"properties":{
       "agents":{"type":"string"},"architecture":{"type":"string"},"adr":{"type":"string"},"admin":{"type":"string"},"user":{"type":"string"},"test_report":{"type":"string"}
     }},

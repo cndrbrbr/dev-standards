@@ -1,5 +1,5 @@
 # Maven-Profilnamen mit Punkt und eindeutige Gate-Fehlermeldung (Entwurf)
-Datum: 2026-12-20. STATUS: AWAITING DEVELOPER APPROVAL (Gate 1). Nur Entwurf, keine Implementierung in diesem Commit.
+Datum: 2026-12-20. STATUS: Gate 1 erteilt; Implementierungskandidat, Gate 2 ausstehend.
 
 ## Ausgangslage
 Basis: main `f2e60e2f0a11225deab6996c5f24a5afe690d12d`. Anlass: [CaveCompass PR #1](https://github.com/cndrbrbr/cavecompass/pull/1), Head `bb7423cee5a5a52955153d39774ad5a68095547a`, [CI-Lauf](https://github.com/cndrbrbr/cavecompass/actions/runs/50621026214).
@@ -56,5 +56,5 @@ Nicht im Umfang: Ausnahmeregister, `merge-evidence.py`, AGENTS.md, Templates, V2
 Nach dem Merge den Pin in CaveCompass PR #1 auf den neuen Merge-SHA setzen. Das ist eine Abweichung vom dort freigegebenen Umfang und braucht erneut Gate 1. `geomaptools` und `script4kids` verwenden bei ihrer Adoption direkt den neuen Pin.
 
 ## Freigaben
-- [ ] Gate 1: ausdrückliche menschliche Freigabe mit PR, Entwurfs-SHA und Umfang
+- [x] Gate 1: am 20.12.2026 im Chat ausdrücklich erteilt für cndrbrbr/dev-standards#9, Entwurfs-SHA `7e0d981ddcf8c1de0a6180b3b1f52bffe2b5efa8`, Umfang laut diesem Entwurf. Keine GitHub-Review.
 - [ ] Gate 2: unabhängige menschliche APPROVED-Review auf finalem Head, alle Pflichtchecks erfolgreich
