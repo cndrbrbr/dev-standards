@@ -16,6 +16,12 @@ jobs:
     uses: ./.github/workflows/java-maven-ci.yml
     with:
       project-directory: tests/fixtures/maven
+  maven_dotted_profile:
+    uses: ./.github/workflows/java-maven-ci.yml
+    with:
+      project-directory: tests/fixtures/maven
+      maven-profile: fixture-1.0
+      component-id: maven_dotted_profile
   documentation:
     uses: ./.github/workflows/documentation.yml
     with:
@@ -108,8 +114,8 @@ jobs:
         run: python tests/integration/run_negative_fixtures.py "$STACK"
   gate:
     if: always()
-    needs: [python, maven, documentation, polyglot, negative_fixtures]
+    needs: [python, maven, maven_dotted_profile, documentation, polyglot, negative_fixtures]
     uses: ./.github/workflows/quality-gate.yml
     with:
-      build-result: ${{ needs.python.result == 'success' && needs.maven.result == 'success' && needs.polyglot.result == 'success' && needs.negative_fixtures.result == 'success' && 'success' || 'failure' }}
+      build-result: ${{ needs.python.result == 'success' && needs.maven.result == 'success' && needs.maven_dotted_profile.result == 'success' && needs.polyglot.result == 'success' && needs.negative_fixtures.result == 'success' && 'success' || 'failure' }}
       documentation-result: ${{ needs.documentation.result }}

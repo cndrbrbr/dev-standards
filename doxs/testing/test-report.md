@@ -50,3 +50,11 @@
 
 ## ADR-009 – Registererweiterung, PR #8
 Gate 1 am 20.12.2026 für Entwurfs-SHA `72a12c5338a831dafa3f2310ec379448d7321dff` erteilt. Sieben Namen ergänzt; Modelllogik unverändert; Regression für alle sieben und Register-/Template-Konsistenz erweitert. Lokale vollständige Regression und Dokumentationschecks noch nicht nachgewiesen; Self-CI auf finalem Head noch nicht verifiziert. Tatsächliche Ergebnisse werden im PR dokumentiert; fehlende Nachweise blockieren Abschluss und Merge. Keine lokale Adoption, keine Live-Regeländerungen, kein Merge.
+
+## Maven-Profilnamen mit Punkt, PR #9 (20.12.2026)
+Gate 1 für Entwurfs-SHA `7e0d981ddcf8c1de0a6180b3b1f52bffe2b5efa8` erteilt.
+- Lokal: `python3 -m unittest discover -s tests`: 44 Tests erfolgreich, 0 Fehler, 0 Skips (40 bisherige, 4 neue).
+- Gegenprobe: Die neuen Tests schlagen mit dem bisherigen Stand von Workflow, Checker, Schema und Fixture erwartungsgemäß fehl.
+- `scripts/check-standards.py` mit `profiles/self.json` und `profiles/polyglot-example.json`: Exit 0.
+- Nicht lokal ausgeführt: Maven (nicht installiert), Workflow-YAML- und JSON-Schema-Validierung (PyYAML und jsonschema nicht installiert), sprachspezifische Adapter.
+- GitHub Self-CI auf dem Implementierungs-Head bei Erstellung dieses Berichts ausstehend; Ergebnis und Nachweis zu D5 werden im PR dokumentiert. Gate 2 offen.

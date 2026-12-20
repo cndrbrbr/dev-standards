@@ -42,3 +42,11 @@ Abschlussinkrement: P1/P5 – TS- und ESLint-Fixtures, tests/integration/run_neg
 | M09a–c | test_new_minecraft_exceptions; test_unprotected_standard_or_untrusted_exception_denied; test_exception_context_fail_closed |
 | M09d | test_register_and_templates_match; geschützter Standardpfad in test_new_minecraft_exceptions |
 | M09e | Vollständige Regression, beide Dokumentationsprofile, Self-CI und menschliche Abschlussreview separat |
+
+| PR #9 | Nachweis |
+|---|---|
+| D1/D2 | test_build_profile_names, test_maven_profile_rule_is_identical_everywhere |
+| D3 | test_maven_profile_rule_is_identical_everywhere |
+| D4 | test_result_errors_are_not_reported_as_profile_errors |
+| D5 | CI-Job maven_dotted_profile mit Surefire-Artefakt; test_dotted_profile_job_is_mandatory |
+| D6 | Vollständige Regression, beide Dokumentationsprofile, Self-CI auf finalem Head |

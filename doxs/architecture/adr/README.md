@@ -37,6 +37,7 @@ ADR-001 bis ADR-003: Implementierungsentwurf freigegeben für Schritte 1–5; en
 **Alternativen:** Universal-Shell-Input oder kopierte projektspezifische Workflows (zu offen beziehungsweise Drift).
 **Begründung:** Reuse, begrenzte Konfiguration, überprüfbare Resultate und Rückrollbarkeit.
 **Konsequenzen:** Projektcaller und Policy-Pins separat reviewen; generische Fixtures sind kein fachlicher Produktnachweis. [Entwurf und Abnahme](../../proposals/polyglot-ci-v2.md).
+**Nachtrag PR #9 (20.12.2026, Implementierungskandidat, wirksam erst nach menschlichem Merge):** Maven-Profilnamen sind leer oder folgen `[A-Za-z0-9_][A-Za-z0-9_.-]*`, identisch in `java-maven-ci.yml`, Checker und V1-Schema. Damit sind versionierte Namen wie `mc-26.3` zulässig; ein führender Bindestrich ist gesperrt, weil Maven damit Profile deaktiviert. Der Checker meldet nicht erfolgreiche Pflichtchecks getrennt von Profilfehlern und bleibt fail-closed. [Entwurf](../../proposals/maven-profile-names-with-dots.md).
 
 ## ADR-007 – Menschliche Entscheidung, KI als Merge-Ausführung
 **Status:** Angenommen durch [PR #5](https://github.com/cndrbrbr/dev-standards/pull/5), Merge-SHA 453fb34adf3b02b6daa67ff8518af49f91213cc4. ADR-008 präzisiert die Reviewer-Rolle. Ergänzt ADR-002 nur hinsichtlich Ausführung, nicht hinsichtlich unabhängiger Freigaben.
