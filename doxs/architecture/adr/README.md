@@ -55,7 +55,7 @@ ADR-001 bis ADR-003: Implementierungsentwurf freigegeben für Schritte 1–5; en
 **Konsequenzen:** Reviewer kann eigene Nachträge an einem fremden PR freigeben. Kontoidentität allein belegt Menschlichkeit nicht; bei unklarer Evidenz kein KI-Merge. Keine weiteren Rechte- oder Ruleset-Änderungen. [Entwurf und Abnahme](../../proposals/two-developer-review-policy.md).
 
 ## ADR-009 – Minecraft-Ausnahme vom technischen Merge-Schutz
-**Status:** Implementierungskandidat, Gate 1 von der Eigentümerin für PR #7 und Entwurfs-SHA 9ac3cff83ba290eb552c2632ab6109ef37ba9a78 freigegeben; Annahme erst durch menschlichen Merge nach bisheriger Policy.
+**Status:** Ursprünglicher ADR-009 durch PR #7 am 19.12.2026 angenommen (Merge-SHA `205413b2e01451615561cb204611b03a2769266a`). Registererweiterung auf 23 Einträge: Implementierungskandidat PR #8, Gate 1 für Entwurfs-SHA `72a12c5338a831dafa3f2310ec379448d7321dff` am 20.12.2026 erteilt; wirksam erst durch menschlichen Merge und lokale Adoption. [Erweiterungsentwurf](../../proposals/minecraft-register-extension.md).
 **Kontext:** Minecraft-Projekte sollen ohne verpflichtende GitHub-Merge-Sperre betrieben werden, ohne CI oder menschliche KI-Merge-Freigabe abzuschaffen.
 **Entscheidung:** Ausschließlich die Pflicht zu aktivem technischem Schutz wird für die unten explizit registrierten Repositories aufgehoben; Gate 1, unabhängige menschliche Fremdfreigabe des finalen SHA, grüne Policy-Sollchecks (auch ohne GitHub-Enforcement), vorhandene Regeln ohne Bypass, aktuelle mergeable PRs und Audit bleiben Pflicht. Alle anderen Repositories einschließlich dev-standards behalten aktiven Schutz. Erst nach menschlicher Annahme und lokaler Adoption auf dem Zielbranch wirksam. Vor jedem KI-Merge die tatsächlichen Regeln und ihre Einhaltung sowie Prüfung der vollständigen Soll-Checkliste aus akzeptierter Policy und bestehenden Regeln unabhängig verifizieren. Kein Regelabbau in diesem PR.
 **Alternativen:** Überall verpflichtender Schutz (abgelehnt); rein manuelle Merge-Ausführung.
@@ -79,3 +79,10 @@ ADR-001 bis ADR-003: Implementierungsentwurf freigegeben für Schritte 1–5; en
 - `cndrbrbr/bedwars`
 - `cndrbrbr/vapvp`
 - `cndrbrbr/WorldMystery`
+- `cndrbrbr/RoboFortress`
+- `cndrbrbr/securitycam`
+- `cndrbrbr/meckhub`
+- `cndrbrbr/inigresso`
+- `cndrbrbr/correctness`
+- `cndrbrbr/theDocks`
+- `cndrbrbr/prometheus4spigot`
